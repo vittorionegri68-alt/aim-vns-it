@@ -1,4 +1,4 @@
-﻿// Blog.jsx — AI'm by VNS IT
+﻿// Blog.jsx: AI'm by VNS IT
 import { useState, useRef } from 'react'
 import { posts } from '../data/posts.jsx'
 

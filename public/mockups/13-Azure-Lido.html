@@ -1,4 +1,4 @@
-<!-- @dsCard group="Mockup 17" viewport="1440x900" name="13 — Azure Lido" subtitle="Cartolina split-screen anni 60. Schermo diviso a metà: mare fisso a sinistra, testo che scorre a destra. Demo: stabilimento balneare." -->
+<!-- @dsCard group="Mockup 17" viewport="1440x900" name="13: Azure Lido" subtitle="Cartolina split-screen anni 60. Schermo diviso a metà: mare fisso a sinistra, testo che scorre a destra. Demo: stabilimento balneare." -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -24,7 +24,7 @@
   body { overflow-x: hidden; background: var(--paper); color: var(--navy); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
 
-  /* fixed left half — the sea, immobile */
+  /* fixed left half: the sea, immobile */
   .sea { position: fixed; top: 0; left: 0; width: 50%; height: 100vh; overflow: hidden; z-index: 1;
     background:
       linear-gradient(180deg, #cfe6f5 0%, #cfe6f5 38%, #2f6f9e 38%, #1a3a5c 100%); }
@@ -39,10 +39,10 @@
   .sea .bignum { position: absolute; top: 50%; right: 40px; transform: translateY(-50%); font-family: var(--serif); font-weight: 300; font-size: 30vh; line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--foam); z-index: 2; }
   .sea .vert { position: absolute; top: 44px; right: 40px; writing-mode: vertical-rl; font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: #fff; opacity: 0.8; z-index: 3; }
 
-  /* the gutter — the two halves never touch */
+  /* the gutter: the two halves never touch */
   .gutter { position: fixed; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--gold); z-index: 5; transform: translateX(-50%); }
 
-  /* right half — scrolls independently */
+  /* right half: scrolls independently */
   .content { margin-left: 50%; min-height: 100vh; padding: 0; position: relative; z-index: 4; background: var(--paper); }
   .pad { padding: 64px clamp(40px, 6vw, 96px); }
 

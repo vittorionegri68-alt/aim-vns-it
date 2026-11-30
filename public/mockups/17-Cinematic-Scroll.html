@@ -1,4 +1,4 @@
-<!-- @dsCard group="Mockup 17" viewport="1440x900" name="17 — Cinematic Scroll" subtitle="Sequenza d'apertura di un film. GSAP ScrollTrigger + Lenis, parallax/zoom, gallery orizzontale, cursore custom. Demo: residenze d'autore." -->
+<!-- @dsCard group="Mockup 17" viewport="1440x900" name="17: Cinematic Scroll" subtitle="Sequenza d'apertura di un film. GSAP ScrollTrigger + Lenis, parallax/zoom, gallery orizzontale, cursore custom. Demo: residenze d'autore." -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -85,7 +85,7 @@
   .scroll-cue .ln { width: 1px; height: 40px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%,100% { transform: scaleY(0.4); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
 
-  /* reveal helper — hidden only when JS is active so print/no-JS show content */
+  /* reveal helper: hidden only when JS is active so print/no-JS show content */
   .js .reveal { opacity: 0; transform: translateY(28px); }
   @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1 !important; transform: none !important; } }
 

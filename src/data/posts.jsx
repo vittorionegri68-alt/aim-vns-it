@@ -1,5 +1,5 @@
-// AI'm by VNS — posts.jsx
-// Articoli blog GEO/AEO — versione IT
+// AI'm by VNS: posts.jsx
+// Articoli blog GEO/AEO: versione IT
 // Aggiornare con workflow N8N blog dopo il deploy
 
 export const posts = [

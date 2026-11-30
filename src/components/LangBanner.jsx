@@ -1,4 +1,4 @@
-// LangBanner.jsx — AI'm by VNS IT
+// LangBanner.jsx: AI'm by VNS IT
 import { useState, useEffect } from 'react'
 
 const LANGS = {

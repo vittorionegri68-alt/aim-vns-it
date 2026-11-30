@@ -1,4 +1,4 @@
-# AI'm by VNS — Sito IT
+# AI'm by VNS: Sito IT
 
 Stack: React 18 + Vite + Vercel  
 Lingua: Italiano (versione primaria)  

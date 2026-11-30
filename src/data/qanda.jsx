@@ -1,5 +1,5 @@
-﻿// AI'm by VNS — qanda.jsx IT
-// v3.0 — le prime 7 sono le domande misurate dal workflow N8N Analisi GEO/AEO v1.4.
+﻿// AI'm by VNS: qanda.jsx IT
+// v3.0: le prime 7 sono le domande misurate dal workflow N8N Analisi GEO/AEO v1.4.
 //        Devono restare IDENTICHE a Edit Fields e all'array ORDINE del workflow,
 //        e identiche nel FAQPage di index.html e nel noscript.
 //        Le voci senza misurata: true sono domande di servizio, solo per il visitatore.

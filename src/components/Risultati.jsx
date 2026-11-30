@@ -1,5 +1,5 @@
-// Risultati.jsx — AI'm by VNS IT
-// v2.2 — nota leggibile + link dashboard pubblica per case study
+// Risultati.jsx: AI'm by VNS IT
+// v2.2: nota leggibile + link dashboard pubblica per case study
 import { useEffect, useRef, useState } from 'react'
 
 const cases = [

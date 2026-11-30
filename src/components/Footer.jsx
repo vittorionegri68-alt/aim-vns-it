@@ -1,4 +1,4 @@
-// Footer.jsx — AI'm by VNS IT
+// Footer.jsx: AI'm by VNS IT
 import { config } from '../config.js'
 
 export default function Footer() {

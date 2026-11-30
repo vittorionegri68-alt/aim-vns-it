@@ -1,4 +1,4 @@
-﻿// AI'm by VNS — config.js
+﻿// AI'm by VNS: config.js
 // Aggiornare gli URL dopo il deploy su Vercel
 
 export const config = {
@@ -42,7 +42,7 @@ export const config = {
   ga4: {
     id: "G-0YW3LVX1EN", // sostituire con ID reale prima del deploy
   },
-  // Design tokens — AI Dark Brutalist (Brand Identity v1.0)
+  // Design tokens: AI Dark Brutalist (Brand Identity v1.0)
   design: {
     colors: {
       bg:       "#080808",
