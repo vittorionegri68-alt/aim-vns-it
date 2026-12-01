@@ -2,7 +2,7 @@
 
 Stack: React 18 + Vite + Vercel  
 Lingua: Italiano (versione primaria)  
-Stile: AI Dark Brutalist — Oswald 700 + Inter  
+Stile: AI Dark Brutalist, Oswald 700 + Inter  
 Brand Identity: v1.0 (01/05/2026)
 
 ## Run locale
@@ -37,7 +37,7 @@ npm run preview
   - aim-vns-logo-v4b-light.svg
   - aim-vns-logo-social-circle.svg
 - [ ] Aggiornare `sitemap.xml` con data corrente
-- [ ] Verificare `vercel.json` — redirect SOLO per dominio radice
+- [ ] Verificare `vercel.json`: redirect SOLO per dominio radice
 - [ ] Validare schema con Rich Results Test: search.google.com/test/rich-results
 - [ ] Attivare workflow N8N blog (disattivare timeout manualmente dopo import)
 
