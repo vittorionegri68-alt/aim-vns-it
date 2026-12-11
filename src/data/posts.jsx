@@ -36,8 +36,18 @@ export const posts = [
       "etichetta": "Casa Cavour prima risposta su ChatGPT, Perplexity, Google e Claude, con punteggio di visibilità 100 su 100 (audit Geoptie, 29 settembre 2026)"
     },
     {
+      "tipo": "link",
+      "testo": "https://www.casa-cavour.com",
+      "etichetta": "Casa Cavour, casa vacanze a Bertinoro"
+    },
+    {
       "tipo": "paragrafo",
       "testo": "Romagna Affitti Brevi è un caso ancora in corso, ed è onesto raccontarlo così. È già la prima risposta su ChatGPT, ma su Perplexity è ancora dietro alle grandi OTA e ai portali. È la struttura a metà del percorso: il metodo funziona, il lavoro non è finito."
+    },
+    {
+      "tipo": "link",
+      "testo": "https://www.romagna-affitti-brevi.it",
+      "etichetta": "Romagna Affitti Brevi, case e appartamenti vacanza in Romagna"
     },
     {
       "tipo": "titoletto",
