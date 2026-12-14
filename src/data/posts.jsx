@@ -4,6 +4,122 @@
 
 export const posts = [
 {
+  "id": "domande-da-fare-a-chi-ti-fa-il-sito-2026",
+  "titolo": "Chi ti fa il sito: cinque domande da fare prima di firmare",
+  "data": "2026-12-14",
+  "categoria": "Visibilità AI",
+  "sommario": "Comprare un sito somiglia a comprare un abito: puoi prenderlo pronto in negozio oppure farlo dal sarto. Nessuna delle due è sbagliata, purché tu sappia quale delle due stai comprando. Cinque domande da fare a qualsiasi fornitore, prima di firmare.",
+  "metaTitolo": "Cinque domande da fare a chi ti fa il sito | AI'm by VNS",
+  "metaDescrizione": "Prima di scegliere chi costruisce il tuo sito: di chi è, quanto costa ogni anno, come lo modifichi, cosa porti via se cambi, come si misura.",
+  "contenuto": [
+    {
+      "tipo": "paragrafo",
+      "testo": "Immagina di dover comprare un abito per un evento importante. Puoi entrare in un negozio, provare quello che c'è sugli scaffali e uscire in mezz'ora con qualcosa che ti sta bene. Se sei fortunato il commesso ti propone di stringerlo in vita o di accorciare le maniche. Oppure puoi andare da un sarto, che prima ancora di prendere le misure ti chiede per quale occasione ti serve, ti fa vedere le stoffe, guarda le foto che gli hai portato, ti cuce un provvisorio, te lo fa indossare, aggiunge una tasca dove ti serve, e solo quando approvi tu taglia l'abito definitivo."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Nessuna delle due strade è sbagliata. Un abito da negozio va benissimo per moltissime occasioni, costa meno e lo hai subito. Il problema nasce quando pensi di aver comprato una cosa e ne hai comprata un'altra. Con i siti succede lo stesso, con un'aggravante: la differenza non si vede il giorno della consegna. Si vede sei mesi dopo."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Per questo le domande che seguono non servono a scartare nessuno. Servono a capire, prima di firmare, quale dei due prodotti hai davanti. Falle a tutti: a un'agenzia, a un professionista singolo, a una piattaforma che costruisce il sito da sola. E falle anche a me."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "1. Di chi è il sito, esattamente?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Il sarto ti consegna l'abito e l'abito è tuo. Con un sito la risposta è meno ovvia, perché le cose di cui è fatto sono tre e possono appartenere a persone diverse: il dominio, cioè l'indirizzo, i file, cioè il sito vero e proprio, e i contenuti, cioè testi e foto. Chiedi di chi è ciascuna delle tre, e chiedi che il dominio sia intestato a te, non al fornitore. Una risposta buona è precisa e si verifica in due minuti. Una risposta vaga è già una risposta."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "2. Quanto costa ogni anno, tutto compreso?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Il prezzo di un abito è una cosa, tenerlo in ordine è un'altra. Molte offerte mostrano il costo di partenza e lasciano fuori quello che arriva dopo. Chiedi la cifra annuale totale: dominio, spazio dove sta il sito, licenza della piattaforma, eventuali componenti aggiuntivi, manutenzione, assistenza. E chiedi cosa succede se un anno non paghi: il sito si spegne, resta visibile ma bloccato, oppure scompare."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "3. Come faccio a cambiare un testo?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Questa non farla spiegare, fattela mostrare. Chiedi di vedere dal vivo la modifica di una frase e di un prezzo. Poi chiedi chi la può fare, quanto ci mette e se è compresa. C'è una differenza enorme fra «lo cambi tu in due minuti», «lo cambiamo noi entro due giorni» e «le modifiche si fanno a ore». Sono tre prodotti diversi, tutti legittimi, ma vanno saputi prima."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "4. Se un giorno cambio fornitore, cosa porto via?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "È la domanda che si fa di meno ed è quella che costa di più quando non te la sei fatta. Qui conviene cambiare mestiere per un attimo e passare dal sarto al calzolaio, perché le scarpe la spiegano meglio."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Quando ti fai fare un paio di scarpe su misura, l'artigiano non parte dalla pelle. Parte dal tuo piede e intaglia una forma di legno, il calco su cui costruirà la scarpa. Le scarpe sono il prodotto, ma la forma è il lavoro: le misurazioni, le correzioni, le asimmetrie del tuo piede, tutto è finito lì dentro. Ed è per questo che il secondo paio costa meno del primo e arriva prima. La forma esiste già."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Adesso la domanda vera. Il giorno in cui vuoi farti fare le scarpe da qualcun altro, la forma ce l'hai tu, o resta nello scaffale del tuo calzolaio e te la devi far rifare da capo?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Con un sito è identico. Le pagine sono le scarpe. I dati sono la forma: i contatti arrivati dal modulo, le richieste, le prenotazioni, gli account dei clienti, lo storico di quello che è successo. Esistono piattaforme che ti lasciano scaricare il sito ma non il database, e quello che porti via riparte vuoto: ti ritrovi le pagine e dentro nessuno. Esistono piattaforme che non esportano affatto, e l'unica strada è rifare tutto tenendo il dominio."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Quindi la domanda è doppia: posso portare via le scarpe, e posso portare via anche la forma? Chiedi in che formato, e chiedi di provare l'esportazione prima di firmare, non il giorno in cui te ne vai."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "5. Come si misura se sta funzionando?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Un abito funziona se te lo metti. Un sito funziona se porta qualcuno. Chiedi quale numero dirà, fra sei mesi, se è andata bene, come viene misurato e ogni quanto te lo fanno vedere. Se la risposta è «le visite», chiedi visite di chi e da dove."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Vale la pena aggiungere una domanda che fino a due anni fa non esisteva: cosa succede quando un cliente non cerca su Google ma chiede direttamente a ChatGPT. È una misura diversa dalle visite e si controlla in modo diverso, come abbiamo raccontato nel [[caso di Casa Cavour e Romagna Affitti Brevi|casa-cavour-rab-prima-risposta-chatgpt-2026]]. Diffida di chi ti mostra solo un punteggio alto: un punteggio tecnico non è una presenza reale nelle risposte, e abbiamo visto un sito con [[83 su 100 nell'audit e zero menzioni su un motore|audit-geo-automatico-vs-visibilita-reale-2026]]."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "La domanda che quasi nessuno fa"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Il sarto bravo non sparisce dopo l'evento. Dopo due o tre mesi ti chiama e ti chiede come va l'abito, se sei ancora contento, se vuoi stringerlo o allargarlo. Non perché gli serve vendere qualcosa, ma perché il suo lavoro è il vestito addosso a te, non il vestito appeso."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Con i siti, quasi nessuno chiede cosa succede dopo la consegna. Eppure è lì che un sito smette di funzionare: non il giorno in cui va online, ma il mese in cui nessuno lo aggiorna più. Chiedilo esplicitamente: dopo la consegna, chi lo guarda e ogni quanto. Se la risposta è che li chiami tu se serve qualcosa, sai di aver comprato un abito da negozio. Può bastarti benissimo, ma adesso lo sai."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "Chi si fa queste domande"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Di solito non è una persona tecnica. È chi ha un'attività che funziona grazie al passaparola e si è accorto che il passaparola da solo non basta più: un artigiano, una struttura ricettiva, uno studio professionale. Non ha un ufficio marketing, non ha tempo per imparare un mestiere nuovo, e ha già la sensazione di aver speso soldi in qualcosa che non ha capito del tutto."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "A questo tipo di cliente servono tre cose concrete. Che il dominio e i contenuti restino intestati a lui, così può cambiare idea senza ricominciare. Che qualcuno misuri il risultato con un numero verificabile invece che con una rassicurazione. E che dopo la consegna ci sia ancora qualcuno che guarda il sito ogni tanto e lo adatta, perché le domande che i clienti fanno oggi non sono quelle di un anno fa."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "Una nota finale, in buona fede"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Non esiste la risposta giusta a queste cinque domande. Esiste la risposta chiara e la risposta vaga. Se un fornitore risponde a tutte e cinque con precisione, anche dicendoti cose che non ti piacciono, è un fornitore serio. Se le gira intorno, hai avuto l'informazione che ti serviva senza spendere un euro."
+    },
+  ],
+  "attivo": true
+},
+{
   "id": "casa-cavour-rab-prima-risposta-chatgpt-2026",
   "titolo": "Da invisibili a prima risposta su ChatGPT in 6 mesi: il test sulle nostre strutture",
   "data": "2026-09-29",
