@@ -1,0 +1,247 @@
+<!-- @dsCard group="Stili" viewport="1440x900" name="19: Perfect Fit" subtitle="Il selettore a pannelli e' l'apertura, non un componente in mezzo: si sceglie la propria situazione e dentro c'e' la soluzione. Tutto in CSS, i pannelli chiusi contengono gia' il testo, ogni scelta ha il suo indirizzo. Ideale per: arredi componibili, agenzie, percorsi di cura, pacchetti vacanza, qualsiasi offerta a scaglioni." -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>Modulo: Stile 19 Perfect Fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --panel: #F2F3F7;
+    --ink: #141726;
+    --muted: #5A6072;
+    --line: #DDE0E8;
+    --accent: #6D5BD0;
+    --serif: "Spectral", Georgia, serif;
+    --sans: "Manrope", system-ui, sans-serif;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --slide: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .sec { padding: 96px 0; }
+
+  .bar { display: flex; align-items: center; gap: 28px; height: 80px; border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; }
+  .bar nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .bar nav a { text-decoration: none; }
+  .bar nav a:hover { color: var(--ink); }
+  .cta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 4px;
+         background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .cta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .cta.light { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* ---------- apertura: una riga e subito la scelta ---------- */
+  .intro { padding: 44px 0 28px; max-width: 54ch; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4vw, 54px); line-height: 1.12; letter-spacing: -0.015em; margin: 16px 0 14px; text-wrap: balance; }
+  .intro h1 em { font-style: italic; }
+  .intro p { color: var(--muted); font-size: 18px; line-height: 1.6; }
+
+  /* ---------- il selettore: 5 pannelli, 1 aperto vale 5 chiusi ---------- */
+  /* chiuso = 100 / (N - 1 + K) = 100 / 9 */
+  .scelte { --closed: 11.111%; --open: 55.556%; display: flex; height: 470px; margin: 0; padding: 0; list-style: none;
+            border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .scelta { position: relative; flex: 0 0 var(--closed); min-width: 0; overflow: hidden;
+            border-left: 1px solid var(--line); transition: flex-basis .5s var(--slide); }
+  .scelta:first-child { border-left: 0; }
+  .scelta.aperta { flex-basis: var(--open); }
+  .scelta .sfondo { position: absolute; inset: 0; background-position: var(--at, 50% 40%); }
+  .scelta .velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,23,38,.86) 0%, rgba(20,23,38,.55) 55%, rgba(20,23,38,.28) 100%); }
+
+  /* etichetta verticale col numero, visibile solo da chiuso */
+  .scelta .tab { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+                 padding: 22px 0; color: #fff; opacity: 1; transition: opacity .3s var(--ease); }
+  .scelta.aperta .tab { opacity: 0; }
+  .scelta .tab .n { font-size: 13px; font-weight: 600; letter-spacing: .08em; opacity: .7; }
+  .scelta .tab .v { writing-mode: vertical-rl; text-orientation: mixed; font-family: var(--serif); font-size: 20px; letter-spacing: .02em; }
+
+  /* contenuto: entra dopo che il pannello si e' allargato */
+  .scelta .dentro { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;
+                    gap: 14px; padding: 36px; color: #fff; width: 640px; max-width: 100%;
+                    opacity: 0; transform: translateY(12px);
+                    transition: opacity .45s var(--ease), transform .9s var(--ease); }
+  .scelta.aperta .dentro { opacity: 1; transform: none; transition-delay: .2s; }
+  .scelta .dentro .n { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: #CFC7FF; }
+  .scelta .dentro h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; }
+  .scelta .dentro ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .scelta .dentro ul li { font-size: 14px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.14); }
+  .scelta .dentro .riga { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 6px; }
+  .scelta .dentro .da { font-family: var(--serif); font-size: 22px; }
+  .scelta .dentro .cta { background: #fff; color: var(--ink); }
+
+  @media (min-width: 900px) and (hover: hover) {
+    .scelte:is(:hover, :focus-within) .scelta.aperta:not(:hover, :focus-within) { flex-basis: var(--closed); }
+    .scelte .scelta:is(:hover, :focus-within) { flex-basis: var(--open); }
+  }
+  @media (max-width: 899px) {
+    .scelte { flex-direction: column; height: auto; }
+    .scelta, .scelta.aperta { flex: 0 0 auto; height: 104px; border-left: 0; border-top: 1px solid var(--line); }
+    .scelta.aperta { height: auto; }
+    .scelta .dentro { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scelta, .scelta.aperta { transition: none; }
+    .scelta .dentro, .scelta.aperta .dentro { transform: none; transition: opacity .2s; }
+  }
+
+  .sotto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-top: 18px; color: var(--muted); font-size: 15px; }
+  .sotto a { color: var(--accent); font-weight: 600; }
+
+  /* ---------- come funziona ---------- */
+  .passi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
+  .passo .n { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--accent); }
+  .passo h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 12px 0 10px; }
+  .passo p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+  h2.tit { font-family: var(--serif); font-weight: 400; font-size: 38px; letter-spacing: -0.015em; }
+  .riga-tit { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .riga-tit span { color: var(--muted); font-size: 15px; }
+
+  .acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .acc span { border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px; font-size: 15px; }
+  .acc span b { color: var(--muted); font-weight: 500; }
+
+  .rass { background: var(--panel); border-radius: 12px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 56px; }
+  .rass h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.2; }
+  .rass p { color: var(--muted); font-size: 17px; line-height: 1.6; }
+  .foot { border-top: 1px solid var(--line); padding: 30px 0 60px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#141726">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#141726"/>
+    <rect x="80" y="120" width="440" height="560" rx="10" fill="#6D5BD0"/>
+    <rect x="560" y="120" width="110" height="560" rx="10" fill="#2A2E44"/>
+    <rect x="700" y="120" width="110" height="560" rx="10" fill="#2A2E44"/>
+    <rect x="840" y="120" width="110" height="560" rx="10" fill="#2A2E44"/>
+    <rect x="980" y="120" width="110" height="560" rx="10" fill="#2A2E44"/>
+    <rect x="120" y="520" width="300" height="20" rx="6" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="120" y="566" width="200" height="20" rx="6" fill="#FFFFFF" opacity="0.5"/>
+  </svg>
+</template>
+
+<div class="wrap">
+  <header class="bar">
+    <span class="brand">Modulo</span>
+    <nav><a href="#come">Come funziona</a><a href="#accessori">Accessori</a><a href="#showroom">Showroom</a></nav>
+    <a class="cta" href="#showroom">Prendi un appuntamento</a>
+  </header>
+
+  <section class="intro">
+    <span class="kicker">Arredi su misura, componibili</span>
+    <h1>Dimmi <em>com'è casa tua</em>, non quanti moduli vuoi.</h1>
+    <p>Scegli la situazione che somiglia alla tua: dentro trovi cosa comprende, quanto costa e da dove si parte.</p>
+  </section>
+
+  <ul class="scelte">
+    <li class="scelta" id="monolocale" style="--at: 30% 40%">
+      <span class="sfondo" aria-hidden="true" style="background:linear-gradient(140deg,#4C4668,#201F33)"></span>
+      <span class="velo" aria-hidden="true"></span>
+      <span class="tab" aria-hidden="true"><span class="n">01</span><span class="v">Monolocale</span><span class="n">&#8250;</span></span>
+      <div class="dentro">
+        <span class="n">01 / 05</span>
+        <h2>Ho un monolocale e mi serve tutto, senza rinunciare allo spazio</h2>
+        <ul><li>Parete attrezzata con letto a scomparsa</li><li>Cucina lineare 240 cm</li><li>Tavolo che diventa scrivania</li></ul>
+        <div class="riga"><span class="da">Da 6.400 euro</span><a class="cta" href="?scelta=monolocale">Parti da qui</a></div>
+      </div>
+    </li>
+    <li class="scelta aperta" id="cucina" style="--at: 60% 45%">
+      <span class="sfondo" aria-hidden="true" style="background:linear-gradient(140deg,#6B5340,#2A2118)"></span>
+      <span class="velo" aria-hidden="true"></span>
+      <span class="tab" aria-hidden="true"><span class="n">02</span><span class="v">Cucina</span><span class="n">&#8250;</span></span>
+      <div class="dentro">
+        <span class="n">02 / 05</span>
+        <h2>Devo rifare la cucina e le pareti non sono dritte</h2>
+        <ul><li>Rilievo in casa, misure vere</li><li>Ante su misura al millimetro</li><li>Elettrodomestici a scelta</li></ul>
+        <div class="riga"><span class="da">Da 9.800 euro</span><a class="cta" href="?scelta=cucina">Parti da qui</a></div>
+      </div>
+    </li>
+    <li class="scelta" id="studio" style="--at: 45% 35%">
+      <span class="sfondo" aria-hidden="true" style="background:linear-gradient(140deg,#3C5A63,#16242A)"></span>
+      <span class="velo" aria-hidden="true"></span>
+      <span class="tab" aria-hidden="true"><span class="n">03</span><span class="v">Studio in casa</span><span class="n">&#8250;</span></span>
+      <div class="dentro">
+        <span class="n">03 / 05</span>
+        <h2>Lavoro da casa e vorrei chiudere una stanza senza murare</h2>
+        <ul><li>Libreria divisoria con passaggio</li><li>Scrivania e cassettiera</li><li>Pannelli fonoassorbenti</li></ul>
+        <div class="riga"><span class="da">Da 3.900 euro</span><a class="cta" href="?scelta=studio">Parti da qui</a></div>
+      </div>
+    </li>
+    <li class="scelta" id="ragazzi" style="--at: 52% 42%">
+      <span class="sfondo" aria-hidden="true" style="background:linear-gradient(140deg,#5E4457,#2A1D26)"></span>
+      <span class="velo" aria-hidden="true"></span>
+      <span class="tab" aria-hidden="true"><span class="n">04</span><span class="v">Camera ragazzi</span><span class="n">&#8250;</span></span>
+      <div class="dentro">
+        <span class="n">04 / 05</span>
+        <h2>La camera dei ragazzi è piccola e dentro devono starci in due</h2>
+        <ul><li>Letti a castello smontabili</li><li>Armadio fino al soffitto</li><li>Due postazioni per studiare</li></ul>
+        <div class="riga"><span class="da">Da 4.600 euro</span><a class="cta" href="?scelta=ragazzi">Parti da qui</a></div>
+      </div>
+    </li>
+    <li class="scelta" id="negozio" style="--at: 38% 48%">
+      <span class="sfondo" aria-hidden="true" style="background:linear-gradient(140deg,#3F4F3C,#1A2219)"></span>
+      <span class="velo" aria-hidden="true"></span>
+      <span class="tab" aria-hidden="true"><span class="n">05</span><span class="v">Negozio o ufficio</span><span class="n">&#8250;</span></span>
+      <div class="dentro">
+        <span class="n">05 / 05</span>
+        <h2>Apro un negozio e mi serve un allestimento che possa cambiare</h2>
+        <ul><li>Scaffali riposizionabili</li><li>Banco cassa su misura</li><li>Luci integrate</li></ul>
+        <div class="riga"><span class="da">Da 7.200 euro</span><a class="cta" href="?scelta=negozio">Parti da qui</a></div>
+      </div>
+    </li>
+  </ul>
+  <p class="sotto">
+    <span>Nessuna delle cinque somiglia alla tua situazione?</span><a href="#showroom">Raccontacela in showroom</a>
+  </p>
+
+  <section class="sec" id="come">
+    <div class="riga-tit"><h2 class="tit">Come funziona</h2><span>Tre passaggi, sei settimane</span></div>
+    <div class="passi">
+      <div class="passo"><span class="n">01</span><h3>Veniamo a misurare</h3><p>Un'ora a casa tua, con il metro laser. Da lì nasce tutto il resto, comprese le pareti storte.</p></div>
+      <div class="passo"><span class="n">02</span><h3>Vedi il progetto</h3><p>Disegno in scala e preventivo voce per voce. Si cambia finché non torna, senza costi aggiuntivi.</p></div>
+      <div class="passo"><span class="n">03</span><h3>Montiamo noi</h3><p>Consegna e montaggio in giornata. Gli imballi li portiamo via, il cantiere resta pulito.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="accessori" style="padding-top:0">
+    <div class="riga-tit"><h2 class="tit">Aggiungi quello che serve</h2><span>Si possono aggiungere anche dopo</span></div>
+    <div class="acc">
+      <span>Illuminazione interna <b>da 180</b></span><span>Prese e passacavi <b>da 90</b></span>
+      <span>Ante in vetro <b>da 320</b></span><span>Chiusura rallentata <b>da 45</b></span>
+      <span>Cassetti interni <b>da 140</b></span><span>Zoccolo in metallo <b>da 110</b></span>
+    </div>
+
+    <div class="rass" id="showroom">
+      <div>
+        <h2>Lo showroom serve a toccare i materiali, non a comprare</h2>
+        <p>Ci si viene su appuntamento, anche solo per guardare. Nessuno ti chiama il giorno dopo.</p>
+      </div>
+      <div><a class="cta" href="#">Prendi un appuntamento</a> <a class="cta light" href="#">Scarica il listino</a></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Modulo Arredi srl</span><span>Via Esempio 1, Forlì</span><span>P. IVA 00000000000</span><span>Privacy</span>
+  </footer>
+</div>
+
+<script>
+  // Nel sito vero questa classe arriva gia' dal server in base al parametro, cosi' ogni
+  // scelta ha il suo indirizzo e la sua pagina. Qui, che e' un file statico, si simula.
+  var q = new URLSearchParams(location.search).get('scelta');
+  if (q && document.getElementById(q)) {
+    document.querySelectorAll('.scelta').forEach(function (x) { x.classList.remove('aperta'); });
+    document.getElementById(q).classList.add('aperta');
+  }
+</script>
+</body>
+</html>
