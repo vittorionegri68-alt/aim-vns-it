@@ -96,7 +96,7 @@ export default function SitiWeb() {
               color: '#AAAAAA', lineHeight: 1.75, marginBottom: '36px',
               maxWidth: '560px',
             }}>
-              Abbiamo 18 stili di partenza, ognuno con una identitàvisiva distinta. Sono punti di riferimento, non gabbie: colori, font e struttura vengono personalizzati in ogni dettaglio.
+              Abbiamo una collezione di stili di partenza, ognuno con una identitàvisiva distinta. Sono punti di riferimento, non gabbie: colori, font e struttura vengono personalizzati in ogni dettaglio.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
@@ -112,7 +112,7 @@ export default function SitiWeb() {
                 onMouseOver={e => e.currentTarget.style.opacity = '0.85'}
                 onMouseOut={e => e.currentTarget.style.opacity = '1'}
               >
-                Esplora i 18 stili
+                Esplora tutti gli stili
               </a>
             </div>
           </div>
