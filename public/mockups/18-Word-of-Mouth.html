@@ -1,6 +1,7 @@
 <!-- @dsCard group="Stili" viewport="1440x900" name="18: Word of Mouth" subtitle="Le recensioni sono la pagina, non una fascia in fondo: una recensione apre il sito, una accompagna ogni servizio, telefono sempre in barra. Ideale per: idraulici, elettricisti, caldaisti, antennisti, fabbri, imprese edili, meccanici, gommisti." -->
 <!-- Foto: Unsplash, licenza Unsplash (uso libero anche commerciale, attribuzione non
-     obbligatoria). Autori: Tekton, Bhagya Laxmi, Timur Shakerzianov, Immo Wegmann. -->
+     obbligatoria). Autori: Tekton, Bhagya Laxmi, Timur Shakerzianov, Immo Wegmann.
+     Mappa: OpenStreetMap, dati ODbL, attribuzione in pagina sotto la mappa. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -87,7 +88,11 @@
   .zona { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; margin-top: 28px; }
   .comuni { display: flex; flex-wrap: wrap; gap: 9px; }
   .comuni span { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; font-size: 15px; }
-  .mappa { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .mappa { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .mappa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mappa .credito { position: absolute; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px;
+                    color: #3F4855; background: rgba(255,255,255,.82); border-top-left-radius: 6px; }
+  .mappa .credito a { color: inherit; }
   .lavori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
   .lavori figure { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
   .lavori img { display: block; width: 100%; height: 230px; object-fit: cover; }
@@ -192,17 +197,10 @@
         <span>Forlì</span><span>Forlimpopoli</span><span>Bertinoro</span><span>Cesena</span>
         <span>Meldola</span><span>Castrocaro</span><span>Predappio</span><span>Fratta Terme</span>
       </div>
-      <div class="mappa" aria-hidden="true">
-        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%">
-          <rect width="640" height="400" fill="#F4F6F8"/>
-          <path d="M0 250 L160 200 L300 240 L450 180 L640 230" stroke="#DFE4EA" stroke-width="10" fill="none"/>
-          <path d="M80 400 L150 230 L260 120 L420 60 L560 110" stroke="#DFE4EA" stroke-width="6" fill="none"/>
-          <circle cx="300" cy="200" r="54" fill="#0E5AA7" opacity="0.12"/>
-          <circle cx="300" cy="200" r="11" fill="#0E5AA7"/>
-          <circle cx="150" cy="250" r="7" fill="#0E5AA7" opacity="0.55"/>
-          <circle cx="455" cy="175" r="7" fill="#0E5AA7" opacity="0.55"/>
-          <circle cx="245" cy="290" r="7" fill="#0E5AA7" opacity="0.55"/>
-        </svg>
+      <div class="mappa">
+        <img src="./img/18/zona.webp" width="767" height="479" loading="lazy"
+             alt="Mappa della zona fra Forlì, Forlimpopoli, Bertinoro, Fratta Terme e Cesena" />
+        <span class="credito">Mappa <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap</a></span>
       </div>
     </div>
   </section>
