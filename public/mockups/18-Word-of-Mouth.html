@@ -1,4 +1,6 @@
 <!-- @dsCard group="Stili" viewport="1440x900" name="18: Word of Mouth" subtitle="Le recensioni sono la pagina, non una fascia in fondo: una recensione apre il sito, una accompagna ogni servizio, telefono sempre in barra. Ideale per: idraulici, elettricisti, caldaisti, antennisti, fabbri, imprese edili, meccanici, gommisti." -->
+<!-- Foto: Unsplash, licenza Unsplash (uso libero anche commerciale, attribuzione non
+     obbligatoria). Autori: Tekton, Bhagya Laxmi, Timur Shakerzianov, Immo Wegmann. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -78,13 +80,17 @@
   .card .rec .t { display: block; }
   .card .rec .f { display: block; margin-top: 7px; color: var(--muted); font-size: 14px; }
 
+  .banda { margin: 6px 0 4px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .banda img { display: block; width: 100%; height: clamp(180px, 22vw, 300px); object-fit: cover; }
+
   /* ---------- zona e lavori ---------- */
   .zona { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; margin-top: 28px; }
   .comuni { display: flex; flex-wrap: wrap; gap: 9px; }
   .comuni span { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; font-size: 15px; }
   .mappa { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
   .lavori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
-  .lavori figure { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .lavori figure { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .lavori img { display: block; width: 100%; height: 230px; object-fit: cover; }
   .lavori figcaption { padding: 12px 14px; font-size: 15px; color: var(--muted); }
 
   /* ---------- chiamami ---------- */
@@ -142,6 +148,11 @@
     </aside>
   </section>
 
+  <div class="banda">
+    <img src="./img/18/attrezzi.webp" width="1800" height="620"
+         alt="Pinza regolabile su un asciugamano, soffione e flessibile appoggiati accanto" />
+  </div>
+
   <section class="sec" id="servizi">
     <h2>Cosa faccio</h2>
     <p class="sub">Quattro lavori, con accanto cosa ne ha detto chi li ha già fatti fare.</p>
@@ -198,29 +209,22 @@
 
   <section class="sec" id="lavori">
     <h2>Lavori fatti</h2>
-    <p class="sub">Foto scattate col telefono a fine giornata, senza ritocchi.</p>
+    <p class="sub">Foto di cantiere, scattate a fine giornata.</p>
     <div class="lavori">
       <figure>
-        <svg viewBox="0 0 400 300" style="display:block;width:100%;height:auto" aria-hidden="true">
-          <rect width="400" height="300" fill="#E9EDF1"/><rect x="120" y="60" width="160" height="180" rx="6" fill="#FFFFFF" stroke="#C8D1DA" stroke-width="4"/>
-          <rect x="150" y="95" width="100" height="56" rx="4" fill="#0E5AA7" opacity="0.18"/><circle cx="200" cy="195" r="18" fill="#0E5AA7" opacity="0.3"/>
-        </svg>
-        <figcaption>Caldaia a condensazione, Forlì</figcaption>
+        <img src="./img/18/centrale.webp" width="1000" height="665" loading="lazy"
+             alt="Centrale termica con collettori, valvole, manometri e circolatore" />
+        <figcaption>Centrale termica rifatta, Forlì</figcaption>
       </figure>
       <figure>
-        <svg viewBox="0 0 400 300" style="display:block;width:100%;height:auto" aria-hidden="true">
-          <rect width="400" height="300" fill="#E9EDF1"/><rect x="60" y="150" width="280" height="90" fill="#FFFFFF" stroke="#C8D1DA" stroke-width="4"/>
-          <rect x="90" y="60" width="90" height="70" rx="4" fill="#C8D1DA"/><rect x="230" y="175" width="60" height="40" rx="4" fill="#0E5AA7" opacity="0.25"/>
-        </svg>
-        <figcaption>Bagno rifatto, Bertinoro</figcaption>
+        <img src="./img/18/bagno.webp" width="1000" height="667" loading="lazy"
+             alt="Collettori e filtro dentro il vano tecnico di un bagno appena finito" />
+        <figcaption>Vano tecnico e collettori, Bertinoro</figcaption>
       </figure>
       <figure>
-        <svg viewBox="0 0 400 300" style="display:block;width:100%;height:auto" aria-hidden="true">
-          <rect width="400" height="300" fill="#E9EDF1"/>
-          <path d="M70 230 L170 110 L270 180 L340 120" stroke="#0E5AA7" stroke-width="12" fill="none" opacity="0.45"/>
-          <circle cx="170" cy="110" r="14" fill="#0E5AA7"/>
-        </svg>
-        <figcaption>Ricerca perdita, Cesena</figcaption>
+        <img src="./img/18/sifone.webp" width="1000" height="1318" loading="lazy" style="object-position: center 62%"
+             alt="Sostituzione del sifone sotto il lavello, con la torcia accesa nel mobile" />
+        <figcaption>Sifone e scarico, Cesena</figcaption>
       </figure>
     </div>
   </section>
