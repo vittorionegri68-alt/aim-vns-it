@@ -1,0 +1,315 @@
+<!-- @dsCard group="Stili" viewport="1440x900" name="19: Perfect Fit" subtitle="Selettore a domande: si sceglie fra pannelli affiancati, una risposta per volta, e alla fine arriva la soluzione calcolata. Ogni risposta entra nell'indirizzo, quindi ogni combinazione e' una pagina sua. Ideale per: installatori fotovoltaico e pompe di calore, agenzie di lavoro, agenzie viaggi, arredi componibili, qualunque offerta dove il cliente non sa cosa chiedere." -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>Solstizio: Stile 19 Perfect Fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FFFFFF; --panel: #F2F3F7; --ink: #141726; --muted: #5A6072; --line: #DDE0E8;
+    --accent: #6D5BD0; --ok: #1F7A5A;
+    --serif: "Spectral", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+    --ease: cubic-bezier(.22, 1, .36, 1); --slide: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  .bar { display: flex; align-items: center; gap: 28px; height: 76px; border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 23px; }
+  .bar nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .bar nav a { text-decoration: none; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border-radius: 4px;
+         background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .cta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .cta.light { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+  .intro { padding: 34px 0 6px; max-width: 54ch; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.9vw, 40px); line-height: 1.14; margin: 12px 0 10px; text-wrap: balance; }
+  .intro h1 em { font-style: italic; }
+  .intro p { color: var(--muted); font-size: 17px; line-height: 1.6; }
+
+  /* ---------- risposte gia' date ---------- */
+  .fatte { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 14px; }
+  .fatte a { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; font-size: 14px;
+             border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; }
+  .fatte a .et { color: var(--muted); }
+  .fatte a .va { font-weight: 600; }
+  .fatte a .ch { color: var(--accent); font-weight: 600; }
+  .fatte a:hover { border-color: var(--ink); }
+
+  /* ---------- la domanda ---------- */
+  .passo { display: none; }
+  .passo.ora { display: block; }
+  .dom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .dom h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.01em; }
+  .dom .cont { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+  /* pannelli affiancati: chiuso 100/(N-1+K) con K=2, aperto il doppio di un chiuso */
+  .opzioni { --closed: 27%; --open: 46%; display: flex; height: 340px; margin: 0; padding: 0; list-style: none;
+             border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .op { position: relative; flex: 1 1 0; min-width: 0; border-left: 1px solid rgba(255,255,255,.18);
+        transition: flex .5s var(--slide); }
+  .op:first-child { border-left: 0; }
+  .op > a { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+            gap: 10px; padding: 28px; color: #fff; text-decoration: none; }
+  .op .sfondo { position: absolute; inset: 0; }
+  .op .velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,23,38,.12) 0%, rgba(20,23,38,.86) 62%); }
+  .op .n { position: relative; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: #CFC7FF; }
+  .op .t { position: relative; font-family: var(--serif); font-size: 27px; line-height: 1.15; }
+  .op .d { position: relative; font-size: 15px; line-height: 1.5; color: #D9DCE6; }
+  .op .scegli { position: relative; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+                margin-top: 6px; height: 38px; padding: 0 16px; border-radius: 4px; background: #fff; color: var(--ink);
+                font-weight: 600; font-size: 14px; box-shadow: 0 0 0 0 rgba(255,255,255,0);
+                transition: box-shadow .3s var(--ease); }
+  @media (min-width: 900px) {
+    .opzioni:hover .op { flex: 0 0 var(--closed); }
+    .opzioni .op:hover, .opzioni .op:focus-within { flex: 0 0 var(--open); }
+    .op:hover .scegli, .op:focus-within .scegli { box-shadow: 0 0 0 4px rgba(255,255,255,.22); }
+  }
+  @media (max-width: 899px) {
+    .opzioni { flex-direction: column; height: auto; }
+    .op { flex: 0 0 auto; border-left: 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .op > a { position: relative; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .op, .opzioni:hover .op, .opzioni .op:hover { transition: none; }
+  }
+
+  /* ---------- risultato ---------- */
+  .ris { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start;
+         border: 1px solid var(--line); border-radius: 12px; padding: 40px; }
+  .ris .eti { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); }
+  .ris h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; margin: 12px 0 20px; }
+  .numeri { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .numeri > div { background: var(--bg); padding: 18px 20px; }
+  .numeri .v { font-family: var(--serif); font-size: 27px; line-height: 1.1; white-space: nowrap; }
+  .numeri .l { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  .perche { background: var(--panel); border-radius: 10px; padding: 26px; }
+  .perche h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .perche ul { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .perche li { display: flex; gap: 10px; }
+  .perche li::before { content: "\2192"; color: var(--accent); }
+  .azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .nota { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  .sec { padding: 72px 0; }
+  .riga-tit { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  h2.tit { font-family: var(--serif); font-weight: 400; font-size: 34px; }
+  .riga-tit span { color: var(--muted); font-size: 15px; }
+  .passi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 38px; }
+  .passi .n { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--accent); }
+  .passi h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 10px 0 8px; }
+  .passi p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .foot { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#141726">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FFFFFF"/>
+    <rect x="80" y="140" width="250" height="520" rx="10" fill="#2A2E44"/>
+    <rect x="350" y="140" width="500" height="520" rx="10" fill="#6D5BD0"/>
+    <rect x="870" y="140" width="250" height="520" rx="10" fill="#2A2E44"/>
+    <rect x="390" y="500" width="330" height="22" rx="6" fill="#FFFFFF" opacity="0.95"/>
+    <rect x="390" y="548" width="210" height="22" rx="6" fill="#FFFFFF" opacity="0.6"/>
+    <rect x="390" y="600" width="150" height="40" rx="6" fill="#FFFFFF"/>
+  </svg>
+</template>
+
+<div class="wrap">
+  <header class="bar">
+    <span class="brand">Solstizio</span>
+    <nav><a href="#come">Come funziona</a><a href="#lavori">Impianti fatti</a><a href="#contatti">Contatti</a></nav>
+    <a class="cta" href="#contatti">Parla con un tecnico</a>
+  </header>
+
+  <section class="intro">
+    <span class="kicker">Fotovoltaico e pompe di calore</span>
+    <h1>Quattro domande e sai <em>cosa ti serve</em>, prima di chiedere un preventivo.</h1>
+    <p>Non devi sapere quanti kilowatt. Dicci com'è casa tua: la soluzione la calcoliamo noi.</p>
+  </section>
+
+  <div class="fatte" id="fatte"></div>
+
+  <!-- Tutte le domande stanno nell'HTML, anche quelle non ancora raggiunte: i motori le
+       leggono tutte. Nel sito vero ogni risposta e' un indirizzo servito dal server, qui
+       e' un file statico e si simula leggendo i parametri. -->
+
+  <section class="passo" id="p-persone" data-chiave="persone">
+    <div class="dom"><h2>Quante persone vivono in casa?</h2><span class="cont">Domanda 1 di 4</span></div>
+    <ul class="opzioni">
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#4C4668,#201F33)"></span><span class="velo"></span>
+        <a href="?persone=1-2"><span class="n">01</span><span class="t">Una o due</span><span class="d">Consumi bassi e acqua calda che basta per due docce al giorno.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#3C5A63,#16242A)"></span><span class="velo"></span>
+        <a href="?persone=3-4"><span class="n">02</span><span class="t">Tre o quattro</span><span class="d">La famiglia tipo: serve un accumulo che regga la sera, quando si usa tutto insieme.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#5E4457,#2A1D26)"></span><span class="velo"></span>
+        <a href="?persone=5"><span class="n">03</span><span class="t">Cinque o più</span><span class="d">Acqua calda in quantità e punti di prelievo lontani fra loro.</span><span class="scegli">Scegli questa</span></a></li>
+    </ul>
+  </section>
+
+  <section class="passo" id="p-obiettivo" data-chiave="obiettivo">
+    <div class="dom"><h2>Cosa vuoi ottenere?</h2><span class="cont">Domanda 2 di 4</span></div>
+    <ul class="opzioni">
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#6B5340,#2A2118)"></span><span class="velo"></span>
+        <a href="&obiettivo=riscaldamento"><span class="n">01</span><span class="t">Solo il riscaldamento</span><span class="d">Sostituire la caldaia e scaldare la casa, lasciando il resto com'è.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#3F4F3C,#1A2219)"></span><span class="velo"></span>
+        <a href="&obiettivo=acqua"><span class="n">02</span><span class="t">Riscaldamento e acqua calda</span><span class="d">Un solo impianto per i termosifoni e per la doccia, con un accumulo dedicato.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#4C4668,#201F33)"></span><span class="velo"></span>
+        <a href="&obiettivo=gas"><span class="n">03</span><span class="t">Togliere il gas del tutto</span><span class="d">Niente più contatore gas: riscaldamento, acqua calda e piano a induzione.</span><span class="scegli">Scegli questa</span></a></li>
+    </ul>
+  </section>
+
+  <section class="passo" id="p-tetto" data-chiave="tetto">
+    <div class="dom"><h2>Com'è il tetto?</h2><span class="cont">Domanda 3 di 4</span></div>
+    <ul class="opzioni">
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#6B5340,#2A2118)"></span><span class="velo"></span>
+        <a href="&tetto=sud"><span class="n">01</span><span class="t">Inclinato verso sud</span><span class="d">La situazione migliore: stessa produzione con meno pannelli.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#3C5A63,#16242A)"></span><span class="velo"></span>
+        <a href="&tetto=estovest"><span class="n">02</span><span class="t">Inclinato a est o a ovest</span><span class="d">Funziona bene, con qualche pannello in più e una resa distribuita sulla giornata.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#3F4F3C,#1A2219)"></span><span class="velo"></span>
+        <a href="&tetto=piatto"><span class="n">03</span><span class="t">Piatto</span><span class="d">Servono strutture zavorrate, inclinate noi all'angolo giusto.</span><span class="scegli">Scegli questa</span></a></li>
+    </ul>
+  </section>
+
+  <section class="passo" id="p-mq" data-chiave="mq">
+    <div class="dom"><h2>Quanti metri quadri da scaldare?</h2><span class="cont">Domanda 4 di 4</span></div>
+    <ul class="opzioni">
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#5E4457,#2A1D26)"></span><span class="velo"></span>
+        <a href="&mq=100"><span class="n">01</span><span class="t">Fino a 100</span><span class="d">Appartamento o casa piccola, in genere due o tre ambienti da climatizzare.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#4C4668,#201F33)"></span><span class="velo"></span>
+        <a href="&mq=180"><span class="n">02</span><span class="t">Da 100 a 180</span><span class="d">La casa indipendente tipica, su uno o due piani.</span><span class="scegli">Scegli questa</span></a></li>
+      <li class="op"><span class="sfondo" style="background:linear-gradient(150deg,#3C5A63,#16242A)"></span><span class="velo"></span>
+        <a href="&mq=oltre"><span class="n">03</span><span class="t">Oltre 180</span><span class="d">Casa grande: conviene dividere l'impianto in due zone.</span><span class="scegli">Scegli questa</span></a></li>
+    </ul>
+  </section>
+
+  <section class="passo" id="p-risultato">
+    <div class="dom"><h2>La soluzione per casa tua</h2><span class="cont">Risultato</span></div>
+    <div class="ris">
+      <div>
+        <span class="eti" id="r-eti">Esempio: tre persone, via il gas, tetto a est, 150 metri quadri</span>
+        <h2 id="r-titolo">12 pannelli e una pompa da 9 kW, con accumulo da 200 litri</h2>
+        <div class="numeri">
+          <div><div class="v" id="r-pannelli">12</div><div class="l">pannelli da 450 W</div></div>
+          <div><div class="v" id="r-kwp">5,2 kWp</div><div class="l">potenza dell'impianto</div></div>
+          <div><div class="v" id="r-pompa">9 kW</div><div class="l">pompa di calore</div></div>
+          <div><div class="v" id="r-split">3</div><div class="l">unità interne</div></div>
+        </div>
+        <div class="azioni">
+          <a class="cta" href="#contatti">Prenota il sopralluogo</a>
+          <a class="cta light" href="#contatti">Ricevi il calcolo via email</a>
+        </div>
+        <p class="nota">È una stima di partenza, non un preventivo: le misure vere si prendono sul posto.</p>
+      </div>
+      <aside class="perche">
+        <h3>Perché questi numeri</h3>
+        <ul id="r-perche"></ul>
+        <p class="nota"><a href="./19-Perfect-Fit.html" style="color:var(--accent);font-weight:600">Ricomincia da capo</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="come">
+    <div class="riga-tit"><h2 class="tit">Come funziona</h2><span>Dal calcolo all'impianto acceso</span></div>
+    <div class="passi">
+      <div><span class="n">01</span><h3>Rispondi a quattro domande</h3><p>Due minuti, senza lasciare l'email. Il risultato è già una proposta leggibile.</p></div>
+      <div><span class="n">02</span><h3>Veniamo a misurare</h3><p>Sopralluogo gratuito con rilievo del tetto e dei consumi reali in bolletta.</p></div>
+      <div><span class="n">03</span><h3>Montiamo e accendiamo</h3><p>Pratiche, posa e collaudo. Dal sopralluogo all'accensione, in genere sei settimane.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Solstizio Impianti srl</span><span>Via Esempio 1, Forlì</span><span>P. IVA 00000000000</span><span>Privacy</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Nel sito vero ogni combinazione di risposte e' una pagina servita dal server, con il
+  // risultato gia' scritto nell'HTML. Qui, che e' un file statico, si simula.
+  var q = new URLSearchParams(location.search);
+  var ordine = ['persone', 'obiettivo', 'tetto', 'mq'];
+  var eti = { persone: 'In casa', obiettivo: 'Obiettivo', tetto: 'Tetto', mq: 'Metri quadri' };
+  var val = {
+    persone: { '1-2': 'una o due persone', '3-4': 'tre o quattro', '5': 'cinque o più' },
+    obiettivo: { riscaldamento: 'solo riscaldamento', acqua: 'riscaldamento e acqua calda', gas: 'via il gas' },
+    tetto: { sud: 'inclinato a sud', estovest: 'inclinato est o ovest', piatto: 'piatto' },
+    mq: { '100': 'fino a 100', '180': 'da 100 a 180', oltre: 'oltre 180' }
+  };
+
+  var date = ordine.filter(function (k) { return q.get(k) && val[k][q.get(k)]; });
+  var prossima = ordine.find(function (k) { return !q.get(k) || !val[k][q.get(k)]; });
+
+  // le risposte gia' date, ognuna cliccabile per cambiarla
+  var fatte = document.getElementById('fatte');
+  date.forEach(function (k) {
+    var altre = new URLSearchParams();
+    ordine.slice(0, ordine.indexOf(k)).forEach(function (p) { if (q.get(p)) altre.set(p, q.get(p)); });
+    var a = document.createElement('a');
+    a.href = '?' + altre.toString();
+    a.innerHTML = '<span class="et">' + eti[k] + '</span><span class="va">' + val[k][q.get(k)] + '</span><span class="ch">cambia</span>';
+    fatte.appendChild(a);
+  });
+
+  // i link della domanda in corso portano avanti le risposte gia' date
+  var base = new URLSearchParams();
+  date.forEach(function (k) { base.set(k, q.get(k)); });
+  document.querySelectorAll('.passo[data-chiave] .op > a').forEach(function (a) {
+    var h = a.getAttribute('href').replace(/^[?&]/, '');
+    var p = new URLSearchParams(base.toString());
+    var kv = h.split('=');
+    p.set(kv[0], kv[1]);
+    a.setAttribute('href', '?' + p.toString());
+  });
+
+  if (prossima) {
+    document.getElementById('p-' + prossima).classList.add('ora');
+    return;
+  }
+
+  // tutte e quattro le risposte: si calcola
+  var mq = q.get('mq'), tetto = q.get('tetto'), ob = q.get('obiettivo'), pe = q.get('persone');
+  var pompa = mq === '100' ? 7 : mq === '180' ? 9 : 12;
+  var split = mq === '100' ? 2 : mq === '180' ? 3 : 4;
+  var kwp = mq === '100' ? 3.0 : mq === '180' ? 4.5 : 6.0;
+  if (ob === 'gas') kwp += 1.0;
+  if (ob === 'riscaldamento') kwp -= 0.5;
+  if (tetto === 'estovest') kwp *= 1.15;
+  if (tetto === 'piatto') kwp *= 1.10;
+  var pannelli = Math.ceil(kwp * 1000 / 450);
+  var bollitore = ob === 'riscaldamento' ? 0 : pe === '1-2' ? 150 : pe === '3-4' ? 200 : 300;
+
+  document.getElementById('r-eti').textContent = 'Calcolata sulle tue risposte';
+  document.getElementById('r-titolo').textContent =
+    pannelli + ' pannelli e una pompa da ' + pompa + ' kW' + (bollitore ? ', con accumulo da ' + bollitore + ' litri' : '');
+  document.getElementById('r-pannelli').textContent = pannelli;
+  document.getElementById('r-kwp').textContent = (Math.round(kwp * 10) / 10).toString().replace('.', ',') + ' kWp';
+  document.getElementById('r-pompa').textContent = pompa + ' kW';
+  document.getElementById('r-split').textContent = split;
+
+  var perche = [
+    'La pompa da ' + pompa + ' kW e le ' + split + ' unità interne vengono dai metri quadri da scaldare.',
+    tetto === 'sud' ? 'Il tetto a sud rende al massimo: stessa produzione con meno pannelli.'
+      : tetto === 'estovest' ? 'Su est o ovest la resa cala, quindi i pannelli salgono del 15 per cento.'
+      : 'Sul piatto i pannelli vanno inclinati con strutture zavorrate, più 10 per cento.',
+    ob === 'gas' ? 'Per togliere il gas servono anche acqua calda e piano a induzione, quindi un kilowattora in più.'
+      : ob === 'acqua' ? 'L\u2019acqua calda passa dalla pompa, con un accumulo dedicato.'
+      : 'Senza acqua calda l\u2019impianto resta più piccolo.',
+    bollitore ? 'L\u2019accumulo da ' + bollitore + ' litri è dimensionato sulle persone in casa.'
+      : 'Nessun accumulo: la caldaia esistente continua a fare l\u2019acqua calda.'
+  ];
+  document.getElementById('r-perche').innerHTML = perche.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  document.getElementById('p-risultato').classList.add('ora');
+})();
+</script>
+</body>
+</html>

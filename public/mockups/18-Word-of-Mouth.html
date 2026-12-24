@@ -1,0 +1,249 @@
+<!-- @dsCard group="Stili" viewport="1440x900" name="18: Word of Mouth" subtitle="Le recensioni sono la pagina, non una fascia in fondo: una recensione apre il sito, una accompagna ogni servizio, telefono sempre in barra. Ideale per: idraulici, elettricisti, caldaisti, antennisti, fabbri, imprese edili, meccanici, gommisti." -->
+<!-- Foto: Unsplash, licenza Unsplash (uso libero anche commerciale, attribuzione non
+     obbligatoria). Autori: Tekton, Bhagya Laxmi, Timur Shakerzianov, Immo Wegmann.
+     Mappa: OpenStreetMap, dati ODbL, attribuzione in pagina sotto la mappa. -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>Rossi Impianti: Stile 18 Word of Mouth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --panel: #F4F6F8;
+    --ink: #16181D;
+    --muted: #5B6472;
+    --line: #DFE4EA;
+    --brand: #0E5AA7;
+    --brand-deep: #0A4480;
+    --star: #F2A516;
+    --disp: "Archivo", system-ui, sans-serif;
+    --sans: "Inter", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- barra: il telefono non sparisce mai ---------- */
+  .bar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar .in { display: flex; align-items: center; gap: 24px; height: 72px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; font-family: var(--disp); font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 2px; background: var(--brand); }
+  .bar nav { display: flex; gap: 26px; margin-left: 22px; font-size: 15px; font-weight: 500; }
+  .bar nav a { text-decoration: none; color: var(--muted); }
+  .bar nav a:hover { color: var(--ink); }
+  .bar .tel { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .bar .tel .num { font-family: var(--disp); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; background: var(--brand); color: #fff; font-family: var(--disp);
+         font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 6px; text-decoration: none; }
+  .btn:hover { background: var(--brand-deep); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+  /* ---------- apertura: parla un cliente, non l'azienda ---------- */
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; padding: 68px 0 52px; align-items: start; }
+  .stars { display: inline-flex; gap: 3px; color: var(--star); font-size: 19px; letter-spacing: 2px; }
+  .quote { font-family: var(--disp); font-weight: 700; font-size: clamp(32px, 3.5vw, 50px); line-height: 1.1; letter-spacing: -0.025em; margin: 18px 0 22px; text-wrap: balance; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+  .by b { color: var(--ink); font-weight: 600; }
+  .by .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+  .who { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 46ch; }
+  .who b { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+  .trust { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
+  .trust .big { display: flex; align-items: baseline; gap: 12px; }
+  .trust .voto { font-family: var(--disp); font-weight: 800; font-size: 58px; line-height: 1; letter-spacing: -0.04em; }
+  .trust .su { color: var(--muted); font-size: 15px; }
+  .trust .fonte { margin-top: 14px; font-size: 15px; color: var(--muted); }
+  .trust .fonte a { color: var(--brand); font-weight: 600; }
+  .trust ul { list-style: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 11px; font-size: 15px; }
+  .trust ul li { display: flex; gap: 10px; align-items: baseline; }
+  .trust ul li::before { content: "\2713"; color: var(--brand); font-weight: 700; }
+
+  /* ---------- servizi, ognuno con la sua recensione ---------- */
+  .sec { padding: 56px 0; border-top: 1px solid var(--line); }
+  .sec h2 { font-family: var(--disp); font-weight: 800; font-size: 30px; letter-spacing: -0.025em; }
+  .sec .sub { margin-top: 8px; color: var(--muted); font-size: 17px; }
+  .svc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .card h3 { font-family: var(--disp); font-weight: 700; font-size: 21px; letter-spacing: -0.015em; }
+  .card p { color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .card .prezzo { font-family: var(--disp); font-weight: 700; font-size: 17px; }
+  .card .rec { margin-top: auto; padding: 14px 16px; background: var(--panel); border-radius: 8px; font-size: 15px; line-height: 1.5; }
+  .card .rec .t { display: block; }
+  .card .rec .f { display: block; margin-top: 7px; color: var(--muted); font-size: 14px; }
+
+  .banda { margin: 6px 0 4px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .banda img { display: block; width: 100%; height: clamp(180px, 22vw, 300px); object-fit: cover; }
+
+  /* ---------- zona e lavori ---------- */
+  .zona { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; margin-top: 28px; }
+  .comuni { display: flex; flex-wrap: wrap; gap: 9px; }
+  .comuni span { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; font-size: 15px; }
+  .mappa { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .mappa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mappa .credito { position: absolute; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px;
+                    color: #3F4855; background: rgba(255,255,255,.82); border-top-left-radius: 6px; }
+  .mappa .credito a { color: inherit; }
+  .lavori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .lavori figure { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .lavori img { display: block; width: 100%; height: 230px; object-fit: cover; }
+  .lavori figcaption { padding: 12px 14px; font-size: 15px; color: var(--muted); }
+
+  /* ---------- chiamami ---------- */
+  .call { background: var(--ink); color: #fff; border-radius: 12px; padding: 44px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .call h2 { font-family: var(--disp); font-weight: 800; font-size: 34px; letter-spacing: -0.03em; }
+  .call p { margin-top: 12px; color: #B9C0CB; font-size: 17px; line-height: 1.6; }
+  .call .numero { font-family: var(--disp); font-weight: 800; font-size: 42px; letter-spacing: -0.03em; display: block; }
+  .call .orari { margin-top: 10px; color: #B9C0CB; font-size: 15px; line-height: 1.7; }
+  .call .btn { background: #fff; color: var(--ink); }
+
+  .foot { padding: 34px 0 56px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid var(--line); margin-top: 56px; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#FFFFFF">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FFFFFF"/>
+    <text x="90" y="250" font-family="Arial, sans-serif" font-size="150" fill="#F2A516">★★★★★</text>
+    <text x="90" y="420" font-family="Arial, sans-serif" font-weight="700" font-size="104" fill="#16181D">“Arrivato in</text>
+    <text x="90" y="530" font-family="Arial, sans-serif" font-weight="700" font-size="104" fill="#16181D">giornata.”</text>
+    <rect x="90" y="610" width="430" height="74" rx="8" fill="#0E5AA7"/>
+    <text x="130" y="660" font-family="Arial, sans-serif" font-weight="700" font-size="40" fill="#FFFFFF">Chiama ora</text>
+  </svg>
+</template>
+
+<header class="bar">
+  <div class="wrap in">
+    <span class="brand"><span class="dot"></span>Rossi Impianti</span>
+    <nav><a href="#servizi">Servizi</a><a href="#zona">Dove lavoro</a><a href="#lavori">Lavori fatti</a><a href="#contatti">Contatti</a></nav>
+    <span class="tel"><span class="num">0543 000 000</span><a class="btn" href="#contatti">Chiama ora</a></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="stars" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote class="quote">“Caldaia ferma di domenica, arrivato in giornata. Ha spiegato cosa era rotto prima di toccarla.”</blockquote>
+      <p class="by"><b>Marta B.</b><span class="sep"></span>Forlì<span class="sep"></span>recensione Google, novembre 2026</p>
+      <p class="who"><b>Luca Rossi</b>, idraulico e tecnico caldaie. Lavoro da solo a Forlì e nei comuni intorno, dal 2011. Rispondo io al telefono.</p>
+      <div class="actions">
+        <a class="btn" href="#contatti">Chiama ora</a>
+        <a class="btn ghost" href="#servizi">Vedi cosa faccio</a>
+      </div>
+    </div>
+    <aside class="trust">
+      <div class="big"><span class="voto">4,9</span><span class="su">su 5, da 87 recensioni</span></div>
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <p class="fonte">Tutte verificate su <a href="#">Google</a>, nessuna raccolta da noi.</p>
+      <ul>
+        <li>Intervento in giornata per le urgenze</li>
+        <li>Preventivo scritto prima di iniziare</li>
+        <li>Due anni di garanzia sui ricambi</li>
+      </ul>
+    </aside>
+  </section>
+
+  <div class="banda">
+    <img src="./img/18/attrezzi.webp" width="1800" height="620"
+         alt="Pinza regolabile su un asciugamano, soffione e flessibile appoggiati accanto" />
+  </div>
+
+  <section class="sec" id="servizi">
+    <h2>Cosa faccio</h2>
+    <p class="sub">Quattro lavori, con accanto cosa ne ha detto chi li ha già fatti fare.</p>
+    <div class="svc">
+      <article class="card">
+        <h3>Riparazione caldaie</h3>
+        <p>Guasti, blocchi, perdite di pressione. Intervengo in giornata se chiami entro le 15.</p>
+        <span class="prezzo">Da 80 euro, diagnosi compresa</span>
+        <p class="rec"><span class="t">“Bloccata alle sette di mattina, alle undici funzionava.”</span><span class="f">Giorgio M., Forlimpopoli, ottobre 2026</span></p>
+      </article>
+      <article class="card">
+        <h3>Manutenzione annuale</h3>
+        <p>Controllo, pulizia e bollino. Ti avviso io quando scade, così non ci pensi.</p>
+        <span class="prezzo">90 euro, bollino incluso</span>
+        <p class="rec"><span class="t">“Mi arriva il messaggio ogni anno. Non ho più preso una multa.”</span><span class="f">Anna V., Forlì, settembre 2026</span></p>
+      </article>
+      <article class="card">
+        <h3>Bagni e rifacimenti</h3>
+        <p>Dallo smontaggio alla posa. Lavoro con un piastrellista di zona, un solo referente.</p>
+        <span class="prezzo">Preventivo dopo il sopralluogo</span>
+        <p class="rec"><span class="t">“Preventivo rispettato alla virgola, cantiere pulito ogni sera.”</span><span class="f">Famiglia Ricci, Bertinoro, giugno 2026</span></p>
+      </article>
+      <article class="card">
+        <h3>Perdite e urgenze</h3>
+        <p>Ricerca perdite senza demolire, dove si può. Reperibile anche il sabato.</p>
+        <span class="prezzo">Da 120 euro</span>
+        <p class="rec"><span class="t">“Ha trovato la perdita senza rompere il pavimento nuovo.”</span><span class="f">Paolo S., Cesena, agosto 2026</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="zona">
+    <h2>Dove lavoro</h2>
+    <p class="sub">Se il tuo comune non è in elenco chiamami lo stesso: a volte ci passo.</p>
+    <div class="zona">
+      <div class="comuni">
+        <span>Forlì</span><span>Forlimpopoli</span><span>Bertinoro</span><span>Cesena</span>
+        <span>Meldola</span><span>Castrocaro</span><span>Predappio</span><span>Fratta Terme</span>
+      </div>
+      <div class="mappa">
+        <img src="./img/18/zona.webp" width="711" height="444" loading="lazy"
+             alt="Mappa di Forlì e dei comuni intorno, con il segnaposto su Forlì" />
+        <span class="credito">Mappa <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lavori">
+    <h2>Lavori fatti</h2>
+    <p class="sub">Foto di cantiere, scattate a fine giornata.</p>
+    <div class="lavori">
+      <figure>
+        <img src="./img/18/centrale.webp" width="1000" height="665" loading="lazy"
+             alt="Centrale termica con collettori, valvole, manometri e circolatore" />
+        <figcaption>Centrale termica rifatta, Forlì</figcaption>
+      </figure>
+      <figure>
+        <img src="./img/18/bagno.webp" width="1000" height="667" loading="lazy"
+             alt="Collettori e filtro dentro il vano tecnico di un bagno appena finito" />
+        <figcaption>Vano tecnico e collettori, Bertinoro</figcaption>
+      </figure>
+      <figure>
+        <img src="./img/18/sifone.webp" width="1000" height="1318" loading="lazy" style="object-position: center 62%"
+             alt="Sostituzione del sifone sotto il lavello, con la torcia accesa nel mobile" />
+        <figcaption>Sifone e scarico, Cesena</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="contatti">
+    <div class="call">
+      <div>
+        <h2>Il modo più veloce è chiamare</h2>
+        <p>Rispondo io. Se sto lavorando richiamo appena scendo dal tetto, di solito entro un'ora.</p>
+      </div>
+      <div>
+        <a class="numero" href="tel:+390543000000">0543 000 000</a>
+        <p class="orari">Lunedì-venerdì 8-18, sabato 8-13<br />Urgenze anche fuori orario</p>
+        <p style="margin-top:18px"><a class="btn" href="#">Scrivi su WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Rossi Impianti di Luca Rossi</span><span>Via Esempio 12, 47121 Forlì</span><span>P. IVA 00000000000</span><span>Privacy</span>
+  </footer>
+</main>
+</body>
+</html>
