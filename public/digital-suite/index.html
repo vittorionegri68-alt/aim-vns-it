@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Suite | AI'm by VNS</title>
-  <meta name="description" content="Gli strumenti AI'm by VNS per farti trovare: generatore di siti, landing page per Instagram, analisi di visibilita sui motori AI, restauro fotografico." />
+  <meta name="description" content="Gli strumenti AI'm by VNS per farti trovare: generatore di siti su misura, landing page per Instagram, analisi di visibilita sui motori AI, restauro fotografico." />
   <link rel="canonical" href="https://www.aim-vns.com/digital-suite" />
   <link rel="alternate" hreflang="it" href="https://www.aim-vns.com/digital-suite" />
   <link rel="alternate" hreflang="x-default" href="https://www.aim-vns.com/digital-suite" />
@@ -53,22 +53,21 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background: #080808;
-      color: #ffffff;
+      background: #080808; color: #ffffff;
       font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
     }
-
     a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: auto; }
+
+    .contenitore { max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px,4vw,64px); }
 
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 20px clamp(24px, 5vw, 64px);
+      padding: 20px clamp(24px,4vw,64px);
       border-bottom: 1px solid #141414;
       position: sticky; top: 0; z-index: 10;
-      background: rgba(8,8,8,0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(8,8,8,0.92); backdrop-filter: blur(8px);
     }
     .nav-logo {
       font-family: 'Oswald', sans-serif; font-weight: 700;
@@ -81,137 +80,142 @@
     }
     .nav-back:hover { color: #fff; }
 
-    .hero {
-      max-width: 860px; margin: 0 auto;
-      padding: clamp(56px, 9vw, 112px) clamp(24px, 5vw, 64px) 48px;
-    }
+    /* HERO */
+    .hero { padding: clamp(56px,8vw,112px) 0 clamp(40px,5vw,64px); }
     .hero-eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: #A0782A; margin-bottom: 20px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: #A0782A; margin-bottom: 24px;
     }
     .hero-title {
       font-family: 'Oswald', sans-serif; font-weight: 700;
-      font-size: clamp(38px, 6.5vw, 68px); line-height: 1.05;
-      letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 28px;
+      font-size: clamp(38px,6vw,68px); line-height: 1.05;
+      text-transform: uppercase; margin-bottom: 28px; max-width: 16ch;
     }
     .hero-title span { color: #A0782A; }
-    .hero-desc { font-size: clamp(16px, 1.9vw, 19px); color: #B5B5B5; margin-bottom: 20px; }
-    .hero-desc strong { color: #fff; font-weight: 600; }
-
-    .section-label {
-      max-width: 1240px; margin: 0 auto;
-      padding: 0 clamp(24px, 5vw, 64px) 24px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: #666;
+    .hero p {
+      font-size: clamp(15px,1.3vw,18px); color: #AAAAAA;
+      line-height: 1.7; max-width: 680px; margin-bottom: 18px;
     }
+    .hero p strong { color: #ffffff; font-weight: 600; }
 
-    .grid {
-      max-width: 1100px; margin: 0 auto;
-      padding: 0 clamp(24px, 5vw, 64px) 72px;
-      display: grid; gap: 24px;
-      grid-template-columns: 1fr;
+    /* INTESTAZIONE SEZIONE */
+    .intestazione {
+      display: flex; align-items: center;
+      margin-bottom: clamp(32px,4vw,56px);
     }
-    @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .intestazione-titolo {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: #A0782A; white-space: nowrap;
+    }
+    .intestazione-linea { height: 1px; flex: 1; background: #141414; margin: 0 1.5rem; }
+    .intestazione-conta { font-size: 10px; color: #222; letter-spacing: 0.15em; }
 
-    .card {
-      border: 1px solid #1C1C1C; background: #0C0C0C;
-      padding: 32px 28px 28px;
+    /* SCHEDE */
+    .griglia {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: #141414;
+    }
+    .scheda {
+      background: #0a0a0a;
+      padding: clamp(28px,3vw,48px) clamp(20px,2.5vw,36px);
       display: flex; flex-direction: column;
-      transition: border-color 0.25s, background 0.25s;
     }
-    .card.is-live:hover { border-color: #A0782A; background: #101010; }
-
-    .badge {
+    .etichetta {
       align-self: flex-start;
       font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; padding: 5px 10px; margin-bottom: 20px;
+      text-transform: uppercase; padding: 5px 10px; margin-bottom: 24px;
     }
-    .badge-beta { color: #080808; background: #A0782A; }
-    .badge-soon { color: #777; border: 1px solid #262626; }
-
-    .card-name {
+    .etichetta-beta { color: #080808; background: #A0782A; }
+    .etichetta-presto { color: #777; border: 1px solid #262626; }
+    .scheda h2 {
       font-family: 'Oswald', sans-serif; font-weight: 700;
-      font-size: 26px; letter-spacing: 0.01em; text-transform: uppercase;
-      margin-bottom: 14px;
+      font-size: clamp(26px,2.2vw,34px); line-height: 1.05;
+      text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 1rem;
     }
-    .card-desc { font-size: 15px; color: #9E9E9E; margin-bottom: 18px; }
-    .card-for {
-      font-size: 13px; color: #6E6E6E; margin-top: auto; margin-bottom: 26px;
-      padding-top: 16px; border-top: 1px solid #161616;
+    .filetto { width: 24px; height: 1px; background: #1A1A1A; margin-bottom: 1rem; }
+    .scheda p { font-size: clamp(13px,1vw,15px); color: #AAAAAA; line-height: 1.7; }
+    .scheda-per {
+      font-size: 13px; color: #6E6E6E; line-height: 1.6;
+      margin-top: auto; padding-top: 20px; margin-bottom: 24px;
     }
-    .card-for span { color: #B5B5B5; }
-    .card-action { }
+    .scheda-per span { color: #AAAAAA; }
 
-    .btn-primary {
-      display: inline-block;
+    .bottone {
+      display: inline-block; align-self: flex-start;
       font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
       text-transform: uppercase; color: #080808; background: #A0782A;
       padding: 13px 24px; transition: opacity 0.2s;
     }
-    .btn-primary:hover { opacity: 0.85; }
-    .btn-ghost {
-      display: inline-block;
+    .bottone:hover { opacity: 0.85; }
+    .bottone-vuoto {
+      display: inline-block; align-self: flex-start;
       font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
       text-transform: uppercase; color: #A0782A;
       border: 1px solid #2A2A2A; padding: 12px 22px;
       transition: border-color 0.2s, color 0.2s;
     }
-    .btn-ghost:hover { border-color: #A0782A; color: #fff; }
-    .btn-disabled {
-      display: inline-block;
+    .bottone-vuoto:hover { border-color: #A0782A; color: #fff; }
+    .bottone-spento {
+      display: inline-block; align-self: flex-start;
       font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
       text-transform: uppercase; color: #4A4A4A;
       border: 1px solid #1C1C1C; padding: 12px 22px; cursor: default;
     }
 
-    .guides {
-      max-width: 1100px; margin: 0 auto 80px;
-      padding: 40px clamp(24px, 5vw, 48px);
-      border: 1px solid #1C1C1C; background: #0C0C0C;
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 24px;
-    }
-    .guides-text { max-width: 620px; }
-    .guides-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: #A0782A; margin-bottom: 12px;
-    }
-    .guides h2 {
-      font-family: 'Oswald', sans-serif; font-weight: 700;
-      font-size: 24px; text-transform: uppercase; margin-bottom: 12px;
-    }
-    .guides p { font-size: 15px; color: #9E9E9E; }
+    .scheda-guide { grid-column: span 2; }
+    .scheda-guide h2 { color: #ffffff; }
 
-    .cta-section {
-      max-width: 860px; margin: 0 auto;
-      padding: 0 clamp(24px, 5vw, 64px) 96px; text-align: center;
+    /* PRIMA E DOPO */
+    .confronti { display: grid; gap: clamp(32px,4vw,56px); }
+    .confronto-nota {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #777; margin-bottom: 16px;
     }
-    .cta-section h2 {
+    .coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #141414; max-width: 1040px; }
+    .lato { background: #0a0a0a; position: relative; }
+    .lato figcaption {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; padding: 5px 10px;
+      background: rgba(8,8,8,0.82); color: #ffffff;
+    }
+    .lato.dopo figcaption { background: #A0782A; color: #080808; }
+
+    /* CTA */
+    .cta { padding: clamp(56px,7vw,96px) 0; border-top: 1px solid #141414; }
+    .cta h2 {
       font-family: 'Oswald', sans-serif; font-weight: 700;
-      font-size: clamp(30px, 4.5vw, 46px); line-height: 1.1;
-      text-transform: uppercase; margin-bottom: 20px;
+      font-size: clamp(30px,4vw,52px); line-height: 1.08;
+      text-transform: uppercase; margin-bottom: 20px; max-width: 14ch;
     }
-    .cta-section h2 span { color: #A0782A; }
-    .cta-section p { font-size: 17px; color: #9E9E9E; margin-bottom: 32px; }
+    .cta h2 span { color: #A0782A; }
+    .cta p { font-size: clamp(15px,1.3vw,18px); color: #AAAAAA; max-width: 620px; margin-bottom: 32px; }
 
     .footer {
       border-top: 1px solid #141414;
-      padding: 32px clamp(24px, 5vw, 64px);
+      padding: 32px clamp(24px,4vw,64px);
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 16px;
     }
-    .footer-brand {
-      font-family: 'Oswald', sans-serif; font-weight: 700;
-      font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase;
-    }
+    .footer-brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
     .footer-brand span { color: #A0782A; }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: #777; transition: color 0.2s;
-    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #777; transition: color 0.2s; }
     .footer-links a:hover { color: #fff; }
     .footer-copy { font-size: 12px; color: #555; }
+
+    .sezione { padding: clamp(56px,7vw,96px) 0; border-top: 1px solid #141414; }
+
+    @media (max-width: 980px) {
+      .griglia { grid-template-columns: 1fr 1fr; }
+      .scheda-guide { grid-column: span 2; }
+    }
+    @media (max-width: 680px) {
+      .griglia { grid-template-columns: 1fr; }
+      .scheda-guide { grid-column: span 1; }
+      .coppia { grid-template-columns: 1fr; }
+      .intestazione-conta { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -221,76 +225,145 @@
     <a href="https://www.aim-vns.com" class="nav-back">&#8592; Torna al sito</a>
   </nav>
 
-  <section class="hero">
-    <p class="hero-eyebrow">Digital Suite</p>
-    <h1 class="hero-title">Gli strumenti<br><span>che usiamo</span> per te</h1>
-    <p class="hero-desc">
-      La Digital Suite raccoglie i prodotti con cui costruiamo la presenza digitale di piccole imprese e professionisti singoli. Nascono tutti dallo stesso lavoro: rendere un'attività leggibile a chi la cerca, persone e assistenti AI compresi.
-    </p>
-    <p class="hero-desc">
-      Alcuni sono già utilizzabili, altri arrivano nelle prossime settimane. <strong>Qui sotto trovi lo stato reale di ognuno</strong>, senza liste di cose che non esistono ancora.
-    </p>
+  <header class="hero">
+    <div class="contenitore">
+      <p class="hero-eyebrow">Digital Suite</p>
+      <h1 class="hero-title">Gli strumenti <span>che usiamo</span> per te</h1>
+      <p>
+        La Digital Suite raccoglie i prodotti con cui costruiamo la presenza digitale di piccole imprese e professionisti singoli. Nascono tutti con lo stesso obiettivo: rendere un'attività leggibile a chi la cerca, persone e assistenti AI compresi.
+      </p>
+      <p>
+        Alcuni sono già utilizzabili, altri arrivano nelle prossime settimane. <strong>Qui sotto trovi lo stato reale di ognuno</strong>, senza liste di cose che non esistono ancora.
+      </p>
+    </div>
+  </header>
+
+  <section class="sezione">
+    <div class="contenitore">
+
+      <div class="intestazione">
+        <div class="intestazione-titolo">Quattro strumenti</div>
+        <div class="intestazione-linea"></div>
+        <div class="intestazione-conta">01 - 04</div>
+      </div>
+
+      <div class="griglia">
+
+        <article class="scheda">
+          <span class="etichetta etichetta-beta">Beta su invito</span>
+          <h2>Site Generator</h2>
+          <div class="filetto"></div>
+          <p>
+            Completamente su misura, senza nessun template: rispondi a sette gruppi di domande e il sito viene costruito sulle tue indicazioni, non adattato a uno schema già pronto. Pagine, testi, dieci domande e risposte, blog, schema per i motori AI e tutti i file tecnici. Pronto da pubblicare, senza abbonamenti.
+          </p>
+          <p class="scheda-per">Per: <span>chi ha bisogno di un sito vero e non vuole aspettare settimane</span></p>
+          <a href="/digital-suite/site-generator" class="bottone">Scopri di più</a>
+        </article>
+
+        <article class="scheda">
+          <span class="etichetta etichetta-presto">Presto disponibile</span>
+          <h2>Landing page per Instagram</h2>
+          <div class="filetto"></div>
+          <p>
+            Una pagina sola, quella che sta dietro al link in bio. Raccoglie contatti, prenotazioni e recensioni in un posto che controlli tu, invece di lasciarli dispersi nei messaggi del profilo.
+          </p>
+          <p class="scheda-per">Per: <span>chi lavora soprattutto da Instagram</span></p>
+          <a href="https://links.casa-cavour.com" class="bottone-vuoto" target="_blank" rel="noopener">Guarda un esempio live</a>
+        </article>
+
+        <article class="scheda">
+          <span class="etichetta etichetta-presto">Presto disponibile</span>
+          <h2>Analisi di visibilità AI</h2>
+          <div class="filetto"></div>
+          <p>
+            Un report che dice se ChatGPT, Perplexity e Gemini trovano la tua attività, cosa rispondono quando qualcuno chiede del tuo settore nella tua zona, e cosa manca al sito perché ti leggano. Con le azioni in ordine di priorità, non un punteggio e basta.
+          </p>
+          <p class="scheda-per">Per: <span>chi ha già un sito e non capisce perché non lo cita nessuno</span></p>
+          <a href="/assets/pdf/audit-esempio-casa-cavour-it.pdf" class="bottone-vuoto" target="_blank" rel="noopener">Scarica un audit di esempio</a>
+        </article>
+
+        <article class="scheda">
+          <span class="etichetta etichetta-presto">Presto disponibile</span>
+          <h2>Restauro fotografico VNS</h2>
+          <div class="filetto"></div>
+          <p>
+            Recupero di fotografie analogiche rovinate, stampe e diapositive, con lo standard di una stampa d'epoca invece del tipico effetto ritoccato. Utile anche per le foto storiche di un'attività di famiglia.
+          </p>
+          <p class="scheda-per">Per: <span>archivi di famiglia e attività con una storia da mostrare</span></p>
+          <a href="#prima-dopo" class="bottone-vuoto">Guarda prima e dopo</a>
+        </article>
+
+        <article class="scheda scheda-guide">
+          <span class="etichetta etichetta-presto">Gratis, senza registrazione</span>
+          <h2>Le guide alla visibilità AI</h2>
+          <div class="filetto"></div>
+          <p>
+            Tre guide in PDF che spiegano come i motori AI leggono un sito e cosa serve perché ti citino. Sono la base teorica di tutto quello che trovi in questa pagina: se preferisci fare da solo, parti da qui.
+          </p>
+          <p class="scheda-per">Per: <span>chi vuole capire come funziona prima di decidere</span></p>
+          <a href="https://www.aim-vns.com/resources" class="bottone-vuoto">Scarica le guide</a>
+        </article>
+
+      </div>
+    </div>
   </section>
 
-  <p class="section-label">Quattro strumenti, uno per ogni pezzo del lavoro</p>
+  <section class="sezione" id="prima-dopo">
+    <div class="contenitore">
 
-  <div class="grid">
+      <div class="intestazione">
+        <div class="intestazione-titolo">Restauro fotografico, prima e dopo</div>
+        <div class="intestazione-linea"></div>
+        <div class="intestazione-conta">01 - 03</div>
+      </div>
 
-    <div class="card is-live">
-      <span class="badge badge-beta">Beta su invito</span>
-      <h2 class="card-name">Site Generator</h2>
-      <p class="card-desc">
-        Rispondi a sette gruppi di domande sulla tua attività e ottieni un sito completo: pagine, testi, dieci domande e risposte, blog, schema per i motori AI e tutti i file tecnici. Pronto da pubblicare, senza abbonamenti.
-      </p>
-      <p class="card-for">Per: <span>chi ha bisogno di un sito vero e non vuole aspettare settimane</span></p>
-      <p class="card-action"><a href="/digital-suite/site-generator" class="btn-primary">Scopri di più</a></p>
+      <p class="confronto-nota">Scansioni reali, nessun ritocco inventato: colore, contrasto e dettaglio riportati a come erano in stampa.</p>
+
+      <div class="confronti">
+
+        <div class="coppia">
+          <figure class="lato">
+            <img src="/assets/restauro/windsurf-prima.webp" alt="Fotografia di windsurf prima del restauro, con dominante blu e contrasto piatto" width="760" height="1246" loading="lazy" />
+            <figcaption>Prima</figcaption>
+          </figure>
+          <figure class="lato dopo">
+            <img src="/assets/restauro/windsurf-dopo.webp" alt="La stessa fotografia di windsurf dopo il restauro, con colori e dettaglio recuperati" width="760" height="1247" loading="lazy" />
+            <figcaption>Dopo</figcaption>
+          </figure>
+        </div>
+
+        <div class="coppia">
+          <figure class="lato">
+            <img src="/assets/restauro/piramidi-prima.webp" alt="Fotografia delle piramidi di Giza prima del restauro, sbiadita e con polvere sulla scansione" width="1100" height="638" loading="lazy" />
+            <figcaption>Prima</figcaption>
+          </figure>
+          <figure class="lato dopo">
+            <img src="/assets/restauro/piramidi-dopo.webp" alt="La stessa fotografia delle piramidi di Giza dopo il restauro, con la luce del tramonto recuperata" width="1100" height="638" loading="lazy" />
+            <figcaption>Dopo</figcaption>
+          </figure>
+        </div>
+
+        <div class="coppia">
+          <figure class="lato">
+            <img src="/assets/restauro/pattini-prima.webp" alt="Fotografia di un pattinatore ad Amsterdam prima del restauro, con riflessi e colori spenti" width="760" height="1013" loading="lazy" />
+            <figcaption>Prima</figcaption>
+          </figure>
+          <figure class="lato dopo">
+            <img src="/assets/restauro/pattini-dopo.webp" alt="La stessa fotografia del pattinatore dopo il restauro, con cielo e dettagli puliti" width="760" height="1013" loading="lazy" />
+            <figcaption>Dopo</figcaption>
+          </figure>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <span class="badge badge-soon">Presto disponibile</span>
-      <h2 class="card-name">Landing page per Instagram</h2>
-      <p class="card-desc">
-        Una pagina sola, quella che sta dietro al link in bio. Raccoglie contatti, prenotazioni e recensioni in un posto che controlli tu, invece di lasciarli dispersi nei messaggi del profilo.
-      </p>
-      <p class="card-for">Per: <span>chi lavora soprattutto da Instagram</span></p>
-      <p class="card-action"><a href="https://links.casa-cavour.com" class="btn-ghost" target="_blank" rel="noopener">Guarda un esempio live</a></p>
+  <section class="cta">
+    <div class="contenitore">
+      <h2>Non sai <span>da dove partire?</span></h2>
+      <p>Trenta minuti al telefono e capiamo insieme quale di questi strumenti serve davvero alla tua attività. Nessun impegno.</p>
+      <a href="https://calendly.com/aim-vns-info/30min" class="bottone" target="_blank" rel="noopener">Prenota una call gratuita</a>
     </div>
-
-    <div class="card">
-      <span class="badge badge-soon">Presto disponibile</span>
-      <h2 class="card-name">Analisi di visibilità AI</h2>
-      <p class="card-desc">
-        Un report che dice se ChatGPT, Perplexity e Gemini trovano la tua attività, cosa rispondono quando qualcuno chiede del tuo settore nella tua zona, e cosa manca al sito perché ti leggano.
-      </p>
-      <p class="card-for">Per: <span>chi ha già un sito e non capisce perché non lo cita nessuno</span></p>
-      <p class="card-action"><span class="btn-disabled">In preparazione</span></p>
-    </div>
-
-    <div class="card">
-      <span class="badge badge-soon">Presto disponibile</span>
-      <h2 class="card-name">Restauro fotografico VNS</h2>
-      <p class="card-desc">
-        Recupero di fotografie analogiche rovinate, stampe e diapositive, con lo standard di una stampa d'epoca invece del tipico effetto ritoccato. Utile anche per le foto storiche di un'attività di famiglia.
-      </p>
-      <p class="card-for">Per: <span>archivi di famiglia e attività con una storia da mostrare</span></p>
-      <p class="card-action"><span class="btn-disabled">In preparazione</span></p>
-    </div>
-
-  </div>
-
-  <div class="guides">
-    <div class="guides-text">
-      <p class="guides-label">Gratis, senza registrazione</p>
-      <h2>Le guide alla visibilità AI</h2>
-      <p>Due guide in PDF che spiegano come i motori AI leggono un sito e cosa serve perché ti citino. Sono la base teorica di tutto quello che trovi in questa pagina.</p>
-    </div>
-    <a href="https://www.aim-vns.com/resources" class="btn-ghost">Scarica le guide</a>
-  </div>
-
-  <section class="cta-section">
-    <h2>Non sai<br><span>da dove partire?</span></h2>
-    <p>Trenta minuti al telefono e capiamo insieme quale di questi strumenti serve davvero alla tua attività. Nessun impegno.</p>
-    <a href="https://calendly.com/aim-vns-info/30min" class="btn-primary" target="_blank" rel="noopener">Prenota una call gratuita</a>
   </section>
 
   <footer class="footer">
