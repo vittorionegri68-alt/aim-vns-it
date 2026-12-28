@@ -32,7 +32,7 @@
             {"@type":"ListItem","position":1,"name":"Site Generator","url":"https://www.aim-vns.com/digital-suite/site-generator"},
             {"@type":"ListItem","position":2,"name":"Landing page per Instagram"},
             {"@type":"ListItem","position":3,"name":"Analisi di visibilita AI"},
-            {"@type":"ListItem","position":4,"name":"Restauro fotografico VNS"}
+            {"@type":"ListItem","position":4,"name":"Restauro fotografico VNS","url":"https://www.aim-vns.com/digital-suite/restauro-fotografico"}
           ]
         }
       },
@@ -165,21 +165,13 @@
     .scheda-guide { grid-column: span 2; }
     .scheda-guide h2 { color: #ffffff; }
 
-    /* PRIMA E DOPO */
-    .confronti { display: grid; gap: clamp(32px,4vw,56px); }
-    .confronto-nota {
-      font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: #777; margin-bottom: 16px;
+    /* NOTA BETA TEST */
+    .beta-nota {
+      border-left: 2px solid #A0782A; background: #0c0c0c;
+      padding: 14px 16px; margin-top: 20px;
+      font-size: 13px; color: #AAAAAA; line-height: 1.6;
     }
-    .coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #141414; max-width: 1040px; }
-    .lato { background: #0a0a0a; position: relative; }
-    .lato figcaption {
-      position: absolute; top: 12px; left: 12px;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; padding: 5px 10px;
-      background: rgba(8,8,8,0.82); color: #ffffff;
-    }
-    .lato.dopo figcaption { background: #A0782A; color: #080808; }
+    .beta-nota a { color: #A0782A; text-decoration: underline; text-underline-offset: 3px; }
 
     /* CTA */
     .cta { padding: clamp(56px,7vw,96px) 0; border-top: 1px solid #141414; }
@@ -267,6 +259,7 @@
           <p>
             Una pagina sola, quella che sta dietro al link in bio. Raccoglie contatti, prenotazioni e recensioni in un posto che controlli tu, invece di lasciarli dispersi nei messaggi del profilo.
           </p>
+          <p class="beta-nota">Non è ancora attiva. Se vuoi provarla sul tuo profilo prima del lancio, <a href="https://www.aim-vns.com/#contatti">scrivimi</a>: cerco qualche attività disposta a fare da beta tester.</p>
           <p class="scheda-per">Per: <span>chi lavora soprattutto da Instagram</span></p>
           <a href="https://links.casa-cavour.com" class="bottone-vuoto" target="_blank" rel="noopener">Guarda un esempio live</a>
         </article>
@@ -278,6 +271,7 @@
           <p>
             Un report che dice se ChatGPT, Perplexity e Gemini trovano la tua attività, cosa rispondono quando qualcuno chiede del tuo settore nella tua zona, e cosa manca al sito perché ti leggano. Con le azioni in ordine di priorità, non un punteggio e basta.
           </p>
+          <p class="beta-nota">Non è ancora attiva. Se vuoi l’analisi della tua attività prima del lancio, <a href="https://www.aim-vns.com/#contatti">scrivimi</a>: cerco qualche sito reale su cui provarla.</p>
           <p class="scheda-per">Per: <span>chi ha già un sito e non capisce perché non lo cita nessuno</span></p>
           <a href="/assets/pdf/audit-esempio-casa-cavour-it.pdf" class="bottone-vuoto" target="_blank" rel="noopener">Scarica un audit di esempio</a>
         </article>
@@ -289,8 +283,9 @@
           <p>
             Recupero di fotografie analogiche rovinate, stampe e diapositive, con lo standard di una stampa d'epoca invece del tipico effetto ritoccato. Utile anche per le foto storiche di un'attività di famiglia.
           </p>
+          <p class="beta-nota">Non è ancora attivo. Se hai foto di famiglia o l’archivio della tua attività, <a href="https://www.aim-vns.com/#contatti">scrivimi</a>: cerco qualche caso reale per i test.</p>
           <p class="scheda-per">Per: <span>archivi di famiglia e attività con una storia da mostrare</span></p>
-          <a href="#prima-dopo" class="bottone-vuoto">Guarda prima e dopo</a>
+          <a href="/digital-suite/restauro-fotografico" class="bottone-vuoto">Guarda prima e dopo</a>
         </article>
 
         <article class="scheda scheda-guide">
@@ -303,56 +298,6 @@
           <p class="scheda-per">Per: <span>chi vuole capire come funziona prima di decidere</span></p>
           <a href="https://www.aim-vns.com/resources" class="bottone-vuoto">Scarica le guide</a>
         </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione" id="prima-dopo">
-    <div class="contenitore">
-
-      <div class="intestazione">
-        <div class="intestazione-titolo">Restauro fotografico, prima e dopo</div>
-        <div class="intestazione-linea"></div>
-        <div class="intestazione-conta">01 - 03</div>
-      </div>
-
-      <p class="confronto-nota">Scansioni reali, nessun ritocco inventato: colore, contrasto e dettaglio riportati a come erano in stampa.</p>
-
-      <div class="confronti">
-
-        <div class="coppia">
-          <figure class="lato">
-            <img src="/assets/restauro/windsurf-prima.webp" alt="Fotografia di windsurf prima del restauro, con dominante blu e contrasto piatto" width="760" height="1246" loading="lazy" />
-            <figcaption>Prima</figcaption>
-          </figure>
-          <figure class="lato dopo">
-            <img src="/assets/restauro/windsurf-dopo.webp" alt="La stessa fotografia di windsurf dopo il restauro, con colori e dettaglio recuperati" width="760" height="1247" loading="lazy" />
-            <figcaption>Dopo</figcaption>
-          </figure>
-        </div>
-
-        <div class="coppia">
-          <figure class="lato">
-            <img src="/assets/restauro/piramidi-prima.webp" alt="Fotografia delle piramidi di Giza prima del restauro, sbiadita e con polvere sulla scansione" width="1100" height="638" loading="lazy" />
-            <figcaption>Prima</figcaption>
-          </figure>
-          <figure class="lato dopo">
-            <img src="/assets/restauro/piramidi-dopo.webp" alt="La stessa fotografia delle piramidi di Giza dopo il restauro, con la luce del tramonto recuperata" width="1100" height="638" loading="lazy" />
-            <figcaption>Dopo</figcaption>
-          </figure>
-        </div>
-
-        <div class="coppia">
-          <figure class="lato">
-            <img src="/assets/restauro/pattini-prima.webp" alt="Fotografia di un pattinatore ad Amsterdam prima del restauro, con riflessi e colori spenti" width="760" height="1013" loading="lazy" />
-            <figcaption>Prima</figcaption>
-          </figure>
-          <figure class="lato dopo">
-            <img src="/assets/restauro/pattini-dopo.webp" alt="La stessa fotografia del pattinatore dopo il restauro, con cielo e dettagli puliti" width="760" height="1013" loading="lazy" />
-            <figcaption>Dopo</figcaption>
-          </figure>
-        </div>
 
       </div>
     </div>
