@@ -18,6 +18,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aim-vns.com/stili"/>
   </url>
   <url>
+    <loc>https://www.aim-vns.com/digital-suite</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.aim-vns.com/digital-suite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aim-vns.com/digital-suite"/>
+  </url>
+  <url>
+    <loc>https://www.aim-vns.com/digital-suite/site-generator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.aim-vns.com/digital-suite/site-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aim-vns.com/digital-suite/site-generator"/>
+  </url>
+  <url>
     <loc>https://www.aim-vns.com/resources</loc>
     <lastmod>2026-11-23</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.aim-vns.com/resources"/>
