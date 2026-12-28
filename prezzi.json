@@ -1,0 +1,30 @@
+{
+  "valuta": "EUR",
+  "simbolo": "€",
+  "ivaInclusa": false,
+  "linguaAggiuntiva": 150,
+  "intro": "Prezzi",
+  "coda": "Lingua aggiuntiva {lingua} €. Tutti i prezzi sono IVA esclusa.",
+  "pacchetti": [
+    {
+      "nome": "Avvio",
+      "minPrice": 290,
+      "etichetta": "Da 290 €",
+      "prerender": "Avvio: da 290 €, pagamento unico"
+    },
+    {
+      "nome": "Sito completo",
+      "minPrice": 800,
+      "etichetta": "Da 800 €",
+      "prerender": "Sito completo: da 800 €, pagamento unico"
+    },
+    {
+      "nome": "Crescita",
+      "minPrice": 900,
+      "etichetta": "Da 900 €",
+      "ricorrenza": "P1Y",
+      "prerender": "Crescita: da 900 € l'anno, abbonamento annuale che si aggiunge al Sito completo"
+    }
+  ],
+  "ancora": "<h2>Servizi</h2>"
+}

@@ -1,6 +1,11 @@
 ﻿// Servizi.jsx, AI'm by VNS IT
 // v3.1, nuova scala pacchetti (Avvio, Sito completo, Crescita come upgrade), novembre 2026
 import { useEffect, useRef } from 'react'
+import listino from '../../prezzi.json'
+
+// I prezzi stanno in prezzi.json: li leggono queste schede e il generatore che
+// li scrive nel pre-render e nello schema di index.html.
+const prezzoDi = (n) => (listino.pacchetti.find((p) => p.nome === n) || {}).etichetta || ''
 
 const pacchetti = [
   {
@@ -14,7 +19,7 @@ const pacchetti = [
       'Secondo controllo a 30 giorni per misurare i miglioramenti',
       'Suggerimenti per Google Business Profile',
     ],
-    prezzo: 'Da 290 €',
+    prezzo: prezzoDi('Avvio'),
     prezzoSub: 'Pagamento unico · Nessun abbonamento',
     cta: 'Richiedi il tuo audit',
     highlight: false,
@@ -34,7 +39,7 @@ const pacchetti = [
       'Anteprima pronta entro 3 giorni dal ricevimento di tutto il materiale',
       'Controllo a 30 giorni per misurare i miglioramenti',
     ],
-    prezzo: 'Da 800 €',
+    prezzo: prezzoDi('Sito completo'),
     prezzoSub: 'Pagamento unico · Nessun abbonamento',
     cta: 'Parliamo del tuo progetto',
     highlight: false,
@@ -51,7 +56,7 @@ const pacchetti = [
       'Interventi correttivi inclusi',
       'Supporto continuo via email',
     ],
-    prezzo: 'Da 900 €',
+    prezzo: prezzoDi('Crescita'),
     prezzoSub: 'Abbonamento annuale · Si aggiunge al Sito completo',
     nota: 'Insieme al Sito completo: sconto del 10% sul totale del primo anno.',
     cta: 'Parliamo del tuo progetto',
@@ -171,7 +176,7 @@ export default function Servizi() {
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: '#AAAAAA',
           letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: '1.5rem',
           textAlign: 'center' }}>
-          Tutti i prezzi sono IVA esclusa · Lingua aggiuntiva 150 € · Abbonamento annuale: si rinnova o si disdice prima della scadenza
+          Tutti i prezzi sono IVA esclusa · Lingua aggiuntiva {listino.linguaAggiuntiva} € · Abbonamento annuale: si rinnova o si disdice prima della scadenza
         </p>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#AAAAAA',
           lineHeight: 1.7, margin: '1rem auto 0', maxWidth: '720px', textAlign: 'center' }}>
