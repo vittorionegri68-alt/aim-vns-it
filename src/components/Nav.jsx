@@ -14,6 +14,7 @@ export default function Nav() {
 
   const links = [
     { label: 'Servizi', href: '#servizi' },
+    { label: 'Digital Suite', href: '/digital-suite' },
     { label: 'Come funziona', href: '#come-funziona' },
     { label: 'Risultati', href: '#risultati' },
     { label: 'FAQ', href: '#faq' },
